@@ -1,4 +1,4 @@
-# Daily mini projects · fintech × AI
+Cards Pulse · fintech × AI
 
 One small, working product a day, at the intersection of **payments, cards and applied AI**.
 
