@@ -1,0 +1,501 @@
+txn_id,date,hour,payer_bank,payer_app,app_version,os,txn_type,amount,resp_code
+UPI0017612,2026-12-12,19,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2P,360.88,00
+UPI0074607,2026-12-13,18,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,869.66,00
+UPI0111075,2026-12-13,20,Indus Coast Bank,Zippy,Zippy 7.3.2,iOS,P2M,143.01,00
+UPI0105155,2026-12-13,11,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,4378.9,00
+UPI0100110,2026-12-13,13,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,354.49,00
+UPI0008272,2026-12-12,20,Deccan Bank,PayKart,PayKart 12.1,Android,P2M,50.95,ZM
+UPI0033433,2026-12-12,12,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2M,258.84,00
+UPI0015456,2026-12-12,19,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,134.05,00
+UPI0064938,2026-12-13,8,Sahyadri Bank,Zippy,Zippy 7.4.0,Android,P2M,580.1,00
+UPI0099741,2026-12-13,16,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,1050.26,00
+UPI0058916,2026-12-12,10,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,157.55,00
+UPI0061899,2026-12-13,22,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,73.29,00
+UPI0085406,2026-12-13,17,Kaveri Bank,PayKart,PayKart 12.1,iOS,P2P,2796.8,00
+UPI0049757,2026-12-12,16,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2M,180.65,00
+UPI0103380,2026-12-13,18,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,1360.58,00
+UPI0027520,2026-12-12,16,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2M,2141.42,00
+UPI0012303,2026-12-12,19,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,2407.35,00
+UPI0063945,2026-12-13,10,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,117.89,00
+UPI0003716,2026-12-12,11,Deccan Bank,Chillar,Chillar 3.8,Android,P2P,252.97,Z9
+UPI0117089,2026-12-13,12,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,157.75,00
+UPI0109546,2026-12-13,18,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,29.28,00
+UPI0051094,2026-12-12,13,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,282.18,00
+UPI0056724,2026-12-12,20,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,198.85,00
+UPI0079619,2026-12-13,3,Ganga Bank,Zippy,Zippy 7.3.2,iOS,P2M,623.39,00
+UPI0099914,2026-12-13,23,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2M,504.67,XY
+UPI0100553,2026-12-13,17,Narmada Co-op Bank,Zippy,Zippy 7.4.0,Android,P2P,262.91,00
+UPI0000277,2026-12-12,17,Narmada Co-op Bank,Paisa+,Paisa+ 2.2,Android,P2M,373.19,00
+UPI0091205,2026-12-13,7,Sahyadri Bank,Zippy,Zippy 7.4.0,Android,P2M,101.58,00
+UPI0058378,2026-12-12,9,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,1059.76,00
+UPI0034909,2026-12-12,10,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,303.28,00
+UPI0094574,2026-12-13,10,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,701.79,00
+UPI0105097,2026-12-13,13,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,30.21,Z9
+UPI0029985,2026-12-12,19,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2P,1565.01,00
+UPI0077484,2026-12-13,23,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,4148.98,00
+UPI0013400,2026-12-12,18,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2P,160.56,00
+UPI0118152,2026-12-13,12,Narmada Co-op Bank,PayKart,PayKart 12.1,iOS,P2M,348.62,00
+UPI0041607,2026-12-12,20,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,69.0,00
+UPI0004010,2026-12-12,13,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,276.71,00
+UPI0002926,2026-12-12,13,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,1379.28,00
+UPI0003336,2026-12-12,14,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,454.3,00
+UPI0085138,2026-12-13,19,Narmada Co-op Bank,Chillar,Chillar 3.8,Android,P2M,632.11,00
+UPI0070965,2026-12-13,13,Indus Coast Bank,Zippy,Zippy 7.4.0,Android,P2P,282.69,00
+UPI0001207,2026-12-12,12,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2P,9785.87,00
+UPI0115506,2026-12-13,11,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2P,673.66,XY
+UPI0049966,2026-12-12,17,Ganga Bank,Chillar,Chillar 3.8,Android,P2P,1165.28,00
+UPI0089979,2026-12-13,9,Indus Coast Bank,Zippy,Zippy 7.4.0,Android,P2M,190.45,XY
+UPI0028391,2026-12-12,12,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,435.07,00
+UPI0055328,2026-12-12,9,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,112.22,00
+UPI0095139,2026-12-13,10,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,111.01,00
+UPI0003807,2026-12-12,8,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,79.9,00
+UPI0069158,2026-12-13,11,Sahyadri Bank,Zippy,Zippy 7.4.0,Android,P2P,5743.92,00
+UPI0029058,2026-12-12,21,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2P,372.77,00
+UPI0100100,2026-12-13,15,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,3068.68,00
+UPI0057395,2026-12-12,21,Ganga Bank,Paisa+,Paisa+ 2.2,iOS,P2P,531.5,00
+UPI0064988,2026-12-13,10,Sahyadri Bank,Paisa+,Paisa+ 2.2,Android,P2M,604.0,00
+UPI0072465,2026-12-13,20,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,202.69,00
+UPI0030551,2026-12-12,16,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,1382.09,00
+UPI0045312,2026-12-12,17,Ganga Bank,PayKart,PayKart 12.1,Android,P2P,700.22,00
+UPI0030261,2026-12-12,18,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,22.62,00
+UPI0088716,2026-12-13,19,Kaveri Bank,Chillar,Chillar 3.8,Android,P2M,172.14,00
+UPI0028677,2026-12-12,11,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,9.96,00
+UPI0099739,2026-12-13,5,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,661.74,00
+UPI0060242,2026-12-13,18,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,146.97,00
+UPI0037983,2026-12-12,21,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,9382.76,00
+UPI0002817,2026-12-12,18,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2M,69.74,00
+UPI0054550,2026-12-12,16,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,22.94,00
+UPI0109784,2026-12-13,8,Narmada Co-op Bank,Chillar,Chillar 3.8,Android,P2M,96.65,00
+UPI0072936,2026-12-13,10,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,350.91,00
+UPI0084187,2026-12-13,15,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,2909.8,00
+UPI0013108,2026-12-12,11,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,128.41,00
+UPI0024368,2026-12-12,20,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,181.71,00
+UPI0082491,2026-12-13,15,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,470.91,00
+UPI0094849,2026-12-13,10,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,269.66,00
+UPI0112715,2026-12-13,20,Indus Coast Bank,Zippy,Zippy 7.4.0,Android,P2M,590.21,00
+UPI0038849,2026-12-12,14,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,378.79,00
+UPI0015846,2026-12-12,20,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,249.76,00
+UPI0097406,2026-12-13,19,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,75.06,00
+UPI0043608,2026-12-12,16,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2P,2832.26,00
+UPI0117385,2026-12-13,16,Kaveri Bank,PayKart,PayKart 12.1,iOS,P2P,1216.71,00
+UPI0094567,2026-12-13,19,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,323.83,00
+UPI0093218,2026-12-13,20,Ganga Bank,PayKart,PayKart 12.1,iOS,P2P,335.56,00
+UPI0065641,2026-12-13,15,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,111.87,00
+UPI0055327,2026-12-12,7,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,197.51,00
+UPI0066548,2026-12-13,19,Indus Coast Bank,Paisa+,Paisa+ 2.2,iOS,P2M,2899.82,00
+UPI0108795,2026-12-13,19,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2M,84.41,00
+UPI0119300,2026-12-13,16,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,688.77,00
+UPI0087859,2026-12-13,22,Deccan Bank,PayKart,PayKart 12.1,iOS,P2P,92.35,U68
+UPI0024884,2026-12-12,5,Ganga Bank,Chillar,Chillar 3.8,Android,P2P,401.25,00
+UPI0039764,2026-12-12,22,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2M,1595.78,00
+UPI0037246,2026-12-12,22,Indus Coast Bank,Zippy,Zippy 7.3.2,iOS,P2P,164.93,00
+UPI0077016,2026-12-13,21,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,831.05,00
+UPI0115669,2026-12-13,6,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,29.9,00
+UPI0065453,2026-12-13,20,Deccan Bank,Zippy,Zippy 7.4.0,Android,P2P,171.88,00
+UPI0110913,2026-12-13,16,Narmada Co-op Bank,Chillar,Chillar 3.8,Android,P2P,798.74,00
+UPI0066229,2026-12-13,14,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2M,158.07,00
+UPI0051558,2026-12-12,18,Sahyadri Bank,Zippy,Zippy 7.3.2,iOS,P2M,214.47,00
+UPI0077202,2026-12-13,12,Sahyadri Bank,Paisa+,Paisa+ 2.2,iOS,P2P,1187.4,00
+UPI0111843,2026-12-13,9,Narmada Co-op Bank,Zippy,Zippy 7.4.0,Android,P2M,202.11,00
+UPI0004526,2026-12-12,19,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,348.83,00
+UPI0062945,2026-12-13,17,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,261.45,00
+UPI0031817,2026-12-12,14,Kaveri Bank,Paisa+,Paisa+ 2.2,Android,P2M,115.53,Z9
+UPI0097483,2026-12-13,11,Deccan Bank,Paisa+,Paisa+ 2.2,iOS,P2M,111.26,00
+UPI0104518,2026-12-13,19,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2P,321.27,U68
+UPI0052991,2026-12-12,20,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,240.92,00
+UPI0054305,2026-12-12,20,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2P,2130.22,00
+UPI0087130,2026-12-13,20,Kaveri Bank,PayKart,PayKart 12.1,iOS,P2M,204.33,00
+UPI0022677,2026-12-12,11,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2P,661.3,00
+UPI0048120,2026-12-12,12,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,945.46,00
+UPI0071933,2026-12-13,17,Ganga Bank,PayKart,PayKart 12.1,iOS,P2M,141.18,00
+UPI0115702,2026-12-13,21,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,3869.33,00
+UPI0092149,2026-12-13,21,Ganga Bank,PayKart,PayKart 12.1,iOS,P2P,161.04,Z9
+UPI0101691,2026-12-13,16,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,159.69,00
+UPI0088407,2026-12-13,8,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,1272.72,00
+UPI0096760,2026-12-13,18,Deccan Bank,PayKart,PayKart 12.1,iOS,P2P,1356.38,00
+UPI0049114,2026-12-12,18,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2P,3210.63,00
+UPI0011334,2026-12-12,7,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,44.2,00
+UPI0057536,2026-12-12,5,Deccan Bank,PayKart,PayKart 12.1,iOS,P2M,413.49,00
+UPI0087001,2026-12-13,20,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,293.3,00
+UPI0066641,2026-12-13,21,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,131.93,Z9
+UPI0014147,2026-12-12,12,Kaveri Bank,PayKart,PayKart 12.1,iOS,P2P,1968.2,00
+UPI0102033,2026-12-13,18,Deccan Bank,PayKart,PayKart 12.1,Android,P2M,924.47,U68
+UPI0021457,2026-12-12,21,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2M,123.13,00
+UPI0068281,2026-12-13,22,Deccan Bank,PayKart,PayKart 12.1,iOS,P2M,99.99,U68
+UPI0110095,2026-12-13,19,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,264.2,00
+UPI0051545,2026-12-12,10,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2M,1876.1,Z9
+UPI0048566,2026-12-12,14,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2P,237.94,00
+UPI0064186,2026-12-13,20,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,569.89,00
+UPI0096046,2026-12-13,8,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2P,906.71,00
+UPI0003877,2026-12-12,14,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2P,1045.67,00
+UPI0061515,2026-12-13,15,Indus Coast Bank,PayKart,PayKart 12.1,iOS,P2P,327.6,00
+UPI0005700,2026-12-12,13,Narmada Co-op Bank,Paisa+,Paisa+ 2.2,Android,P2M,223.85,00
+UPI0040440,2026-12-12,21,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2P,384.48,00
+UPI0092194,2026-12-13,16,Sahyadri Bank,PayKart,PayKart 12.1,iOS,P2M,109.77,00
+UPI0111189,2026-12-13,8,Indus Coast Bank,Zippy,Zippy 7.4.0,Android,P2M,347.33,ZM
+UPI0080585,2026-12-13,11,Deccan Bank,Chillar,Chillar 3.8,iOS,P2M,142.24,00
+UPI0077750,2026-12-13,12,Narmada Co-op Bank,Chillar,Chillar 3.8,Android,P2P,4686.14,00
+UPI0075783,2026-12-13,20,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2M,805.57,00
+UPI0051590,2026-12-12,20,Ganga Bank,PayKart,PayKart 12.1,Android,P2P,340.63,00
+UPI0084825,2026-12-13,12,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2P,966.64,00
+UPI0022329,2026-12-12,14,Kaveri Bank,PayKart,PayKart 12.1,iOS,P2P,166.26,00
+UPI0022098,2026-12-12,12,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2M,61.61,00
+UPI0065830,2026-12-13,12,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,825.59,00
+UPI0029746,2026-12-12,15,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,376.89,00
+UPI0001613,2026-12-12,8,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,603.93,00
+UPI0100995,2026-12-13,11,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2M,334.33,00
+UPI0026152,2026-12-12,17,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2P,576.27,00
+UPI0070729,2026-12-13,22,Ganga Bank,Chillar,Chillar 3.8,Android,P2P,761.52,00
+UPI0112760,2026-12-13,18,Kaveri Bank,PayKart,PayKart 12.1,iOS,P2M,325.61,00
+UPI0071872,2026-12-13,20,Sahyadri Bank,Paisa+,Paisa+ 2.2,Android,P2P,293.28,00
+UPI0030432,2026-12-12,14,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,148.95,00
+UPI0053013,2026-12-12,13,Sahyadri Bank,Paisa+,Paisa+ 2.2,Android,P2P,1044.59,00
+UPI0067342,2026-12-13,10,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,2314.23,00
+UPI0045066,2026-12-12,21,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,343.75,00
+UPI0111079,2026-12-13,14,Deccan Bank,Chillar,Chillar 3.8,iOS,P2M,259.9,00
+UPI0075733,2026-12-13,14,Deccan Bank,Paisa+,Paisa+ 2.2,iOS,P2M,2403.51,00
+UPI0046305,2026-12-12,22,Deccan Bank,Zippy,Zippy 7.3.2,iOS,P2M,1303.96,00
+UPI0060180,2026-12-13,20,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2M,60.59,00
+UPI0119244,2026-12-13,15,Sahyadri Bank,Zippy,Zippy 7.3.2,iOS,P2P,894.13,00
+UPI0035295,2026-12-12,21,Ganga Bank,Zippy,Zippy 7.3.2,iOS,P2P,1776.27,00
+UPI0086405,2026-12-13,12,Kaveri Bank,Paisa+,Paisa+ 2.2,Android,P2M,207.93,00
+UPI0071827,2026-12-13,16,Ganga Bank,Paisa+,Paisa+ 2.2,Android,P2P,273.48,U68
+UPI0079816,2026-12-13,18,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,2244.14,00
+UPI0095604,2026-12-13,22,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2M,210.63,00
+UPI0000749,2026-12-12,13,Ganga Bank,Zippy,Zippy 7.3.2,iOS,P2P,893.19,00
+UPI0050291,2026-12-12,11,Sahyadri Bank,Zippy,Zippy 7.3.2,iOS,P2P,1615.14,00
+UPI0102716,2026-12-13,6,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,42.5,00
+UPI0112323,2026-12-13,6,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,148.93,00
+UPI0107543,2026-12-13,19,Ganga Bank,Zippy,Zippy 7.3.2,iOS,P2M,178.65,00
+UPI0116154,2026-12-13,9,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2P,187.21,00
+UPI0097060,2026-12-13,16,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2P,1717.16,00
+UPI0067175,2026-12-13,21,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,402.59,00
+UPI0106056,2026-12-13,13,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2M,2032.24,00
+UPI0016941,2026-12-12,11,Ganga Bank,PayKart,PayKart 12.1,Android,P2P,3022.62,ZM
+UPI0067985,2026-12-13,22,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,826.89,00
+UPI0101896,2026-12-13,19,Ganga Bank,Paisa+,Paisa+ 2.2,Android,P2M,263.53,00
+UPI0073579,2026-12-13,17,Indus Coast Bank,Zippy,Zippy 7.3.2,iOS,P2M,375.02,00
+UPI0026934,2026-12-12,16,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2M,894.56,00
+UPI0055849,2026-12-12,15,Deccan Bank,Zippy,Zippy 7.3.2,iOS,P2M,420.17,00
+UPI0007357,2026-12-12,13,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,1535.01,00
+UPI0063059,2026-12-13,19,Indus Coast Bank,Chillar,Chillar 3.8,iOS,P2P,3453.42,00
+UPI0114034,2026-12-13,9,Deccan Bank,PayKart,PayKart 12.1,iOS,P2M,140.59,00
+UPI0047807,2026-12-12,5,Kaveri Bank,Paisa+,Paisa+ 2.2,iOS,P2P,766.65,00
+UPI0074711,2026-12-13,21,Deccan Bank,Zippy,Zippy 7.4.0,Android,P2M,105.78,U68
+UPI0072667,2026-12-13,17,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2P,1184.44,00
+UPI0026194,2026-12-12,16,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2P,517.29,00
+UPI0066155,2026-12-13,9,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,573.73,00
+UPI0054186,2026-12-12,20,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2P,190.83,00
+UPI0063561,2026-12-13,21,Indus Coast Bank,PayKart,PayKart 12.1,iOS,P2M,559.66,00
+UPI0106608,2026-12-13,18,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,146.92,00
+UPI0046766,2026-12-12,17,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,169.67,U30
+UPI0054320,2026-12-12,9,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,140.92,00
+UPI0045362,2026-12-12,17,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2P,597.93,00
+UPI0000208,2026-12-12,14,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2P,210.62,00
+UPI0070580,2026-12-13,9,Deccan Bank,Zippy,Zippy 7.4.0,Android,P2M,714.67,00
+UPI0070794,2026-12-13,13,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,669.56,00
+UPI0081723,2026-12-13,23,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2M,126.42,00
+UPI0103081,2026-12-13,20,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,498.62,00
+UPI0080276,2026-12-13,10,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,56.48,00
+UPI0043403,2026-12-12,20,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2P,634.33,00
+UPI0060051,2026-12-13,1,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,390.37,00
+UPI0078625,2026-12-13,8,Deccan Bank,PayKart,PayKart 12.1,iOS,P2M,239.58,00
+UPI0003667,2026-12-12,8,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,412.82,00
+UPI0105457,2026-12-13,5,Deccan Bank,PayKart,PayKart 12.1,Android,P2M,157.08,00
+UPI0030095,2026-12-12,8,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2P,1188.44,00
+UPI0083280,2026-12-13,10,Ganga Bank,PayKart,PayKart 12.1,iOS,P2M,735.62,00
+UPI0023228,2026-12-12,21,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,109.47,00
+UPI0072189,2026-12-13,12,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,232.19,00
+UPI0076607,2026-12-13,5,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2M,223.11,00
+UPI0023696,2026-12-12,18,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2P,139.71,00
+UPI0112855,2026-12-13,12,Deccan Bank,Chillar,Chillar 3.8,iOS,P2P,461.47,00
+UPI0012007,2026-12-12,22,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,379.46,00
+UPI0104653,2026-12-13,9,Ganga Bank,Paisa+,Paisa+ 2.2,Android,P2M,257.85,00
+UPI0072225,2026-12-13,10,Sahyadri Bank,Paisa+,Paisa+ 2.2,Android,P2M,11.26,00
+UPI0104478,2026-12-13,18,Deccan Bank,PayKart,PayKart 12.1,Android,P2M,371.44,U68
+UPI0111579,2026-12-13,6,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,561.26,00
+UPI0107013,2026-12-13,21,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2M,1679.87,00
+UPI0033462,2026-12-12,18,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,438.95,00
+UPI0004255,2026-12-12,11,Ganga Bank,PayKart,PayKart 12.1,Android,P2P,489.57,00
+UPI0110330,2026-12-13,13,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2M,167.19,00
+UPI0088227,2026-12-13,23,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2M,1004.29,00
+UPI0009235,2026-12-12,8,Kaveri Bank,Chillar,Chillar 3.8,Android,P2M,249.94,00
+UPI0010910,2026-12-12,11,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,1654.34,00
+UPI0113781,2026-12-13,17,Indus Coast Bank,Zippy,Zippy 7.4.0,Android,P2M,61.53,00
+UPI0002188,2026-12-12,9,Deccan Bank,Chillar,Chillar 3.8,Android,P2P,1676.11,U30
+UPI0059376,2026-12-12,16,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,106.01,00
+UPI0001909,2026-12-12,11,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,699.64,00
+UPI0098848,2026-12-13,22,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2M,427.32,00
+UPI0099037,2026-12-13,19,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,922.69,00
+UPI0036858,2026-12-12,12,Indus Coast Bank,Zippy,Zippy 7.3.2,iOS,P2M,429.12,00
+UPI0032711,2026-12-12,18,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,1387.03,00
+UPI0035212,2026-12-12,20,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2M,149.54,00
+UPI0014351,2026-12-12,2,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2P,1419.98,00
+UPI0104503,2026-12-13,12,Narmada Co-op Bank,Chillar,Chillar 3.8,Android,P2M,428.82,00
+UPI0081895,2026-12-13,17,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,399.18,00
+UPI0024198,2026-12-12,20,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,422.51,00
+UPI0045145,2026-12-12,12,Deccan Bank,PayKart,PayKart 12.1,iOS,P2P,2615.09,00
+UPI0038049,2026-12-12,20,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,40.59,00
+UPI0009112,2026-12-12,9,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,344.1,00
+UPI0021951,2026-12-12,5,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,423.54,Z9
+UPI0020923,2026-12-12,19,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2P,507.34,00
+UPI0033452,2026-12-12,19,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,75.41,U30
+UPI0069125,2026-12-13,10,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,2310.87,00
+UPI0022040,2026-12-12,21,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,66.46,00
+UPI0086070,2026-12-13,18,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,1023.06,00
+UPI0035772,2026-12-12,22,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,124.95,00
+UPI0084962,2026-12-13,6,Sahyadri Bank,Paisa+,Paisa+ 2.2,Android,P2M,391.33,00
+UPI0093270,2026-12-13,17,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2P,2098.35,00
+UPI0038600,2026-12-12,10,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,91.6,U68
+UPI0059599,2026-12-12,18,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2M,150.53,00
+UPI0092095,2026-12-13,14,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,362.57,00
+UPI0042206,2026-12-12,16,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2M,1676.84,00
+UPI0065077,2026-12-13,15,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2P,200.27,U30
+UPI0062099,2026-12-13,19,Kaveri Bank,Chillar,Chillar 3.8,Android,P2M,65.23,00
+UPI0014968,2026-12-12,20,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2M,710.71,00
+UPI0003098,2026-12-12,14,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2M,208.73,00
+UPI0040896,2026-12-12,9,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,667.43,00
+UPI0050667,2026-12-12,13,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,722.39,00
+UPI0045003,2026-12-12,21,Sahyadri Bank,PayKart,PayKart 12.1,iOS,P2P,877.51,00
+UPI0055171,2026-12-12,6,Sahyadri Bank,Paisa+,Paisa+ 2.2,Android,P2M,377.22,00
+UPI0104360,2026-12-13,23,Narmada Co-op Bank,Zippy,Zippy 7.4.0,Android,P2M,282.66,00
+UPI0024647,2026-12-12,18,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2P,317.99,00
+UPI0033872,2026-12-12,11,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,55.57,00
+UPI0014256,2026-12-12,20,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,174.6,00
+UPI0033222,2026-12-12,16,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,380.41,00
+UPI0117942,2026-12-13,15,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,359.25,00
+UPI0095703,2026-12-13,9,Ganga Bank,Chillar,Chillar 3.8,iOS,P2P,521.56,00
+UPI0066862,2026-12-13,17,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,160.46,00
+UPI0027406,2026-12-12,23,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2P,1623.75,00
+UPI0079384,2026-12-13,22,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,997.47,00
+UPI0056578,2026-12-12,19,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,288.78,00
+UPI0107092,2026-12-13,11,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,110.33,00
+UPI0002729,2026-12-12,21,Kaveri Bank,Chillar,Chillar 3.8,Android,P2M,600.89,00
+UPI0029541,2026-12-12,11,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2M,457.95,00
+UPI0002342,2026-12-12,13,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2P,357.3,00
+UPI0052077,2026-12-12,7,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2P,121.22,00
+UPI0019198,2026-12-12,1,Deccan Bank,PayKart,PayKart 12.1,Android,P2M,309.87,00
+UPI0004631,2026-12-12,21,Indus Coast Bank,Zippy,Zippy 7.3.2,iOS,P2M,328.69,00
+UPI0094220,2026-12-13,21,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,22.35,U16
+UPI0021002,2026-12-12,9,Kaveri Bank,PayKart,PayKart 12.1,iOS,P2P,418.55,00
+UPI0058415,2026-12-12,18,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2M,479.34,00
+UPI0092355,2026-12-13,2,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,937.44,00
+UPI0066363,2026-12-13,22,Indus Coast Bank,PayKart,PayKart 12.1,iOS,P2M,548.34,00
+UPI0088890,2026-12-13,9,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,441.33,Z9
+UPI0055924,2026-12-12,14,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,603.56,00
+UPI0071396,2026-12-13,16,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2P,2332.9,00
+UPI0109085,2026-12-13,14,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,841.9,00
+UPI0028915,2026-12-12,21,Deccan Bank,Chillar,Chillar 3.8,Android,P2P,347.27,00
+UPI0082677,2026-12-13,12,Deccan Bank,PayKart,PayKart 12.1,iOS,P2P,879.99,00
+UPI0104571,2026-12-13,20,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2P,2005.01,00
+UPI0091102,2026-12-13,13,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2M,206.67,00
+UPI0067712,2026-12-13,11,Deccan Bank,PayKart,PayKart 12.1,iOS,P2M,188.03,00
+UPI0059094,2026-12-12,12,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2M,188.73,00
+UPI0029255,2026-12-12,20,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2M,1822.79,00
+UPI0068669,2026-12-13,16,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,948.84,00
+UPI0085002,2026-12-13,7,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2P,798.3,00
+UPI0004024,2026-12-12,13,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,268.55,00
+UPI0051761,2026-12-12,21,Sahyadri Bank,Paisa+,Paisa+ 2.2,Android,P2P,369.33,00
+UPI0088461,2026-12-13,12,Indus Coast Bank,Zippy,Zippy 7.4.0,Android,P2M,51.24,00
+UPI0075478,2026-12-13,13,Ganga Bank,Zippy,Zippy 7.4.0,Android,P2M,1141.4,00
+UPI0105302,2026-12-13,8,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,584.89,00
+UPI0042107,2026-12-12,12,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2P,3674.67,00
+UPI0086485,2026-12-13,19,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2M,43.35,00
+UPI0082700,2026-12-13,12,Deccan Bank,Zippy,Zippy 7.3.2,iOS,P2M,1419.46,00
+UPI0055876,2026-12-12,19,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,172.74,00
+UPI0007706,2026-12-12,20,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2M,365.71,00
+UPI0096660,2026-12-13,8,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,208.91,Z9
+UPI0039139,2026-12-12,8,Indus Coast Bank,Paisa+,Paisa+ 2.2,iOS,P2M,537.02,00
+UPI0016474,2026-12-12,18,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2P,370.93,00
+UPI0027805,2026-12-12,18,Narmada Co-op Bank,PayKart,PayKart 12.1,iOS,P2P,798.63,00
+UPI0114759,2026-12-13,16,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2M,533.87,00
+UPI0006219,2026-12-12,19,Indus Coast Bank,PayKart,PayKart 12.1,iOS,P2P,60.42,00
+UPI0040159,2026-12-12,18,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2M,1836.52,00
+UPI0009271,2026-12-12,8,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,326.48,00
+UPI0112528,2026-12-13,16,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2P,495.22,00
+UPI0010020,2026-12-12,13,Indus Coast Bank,Zippy,Zippy 7.3.2,iOS,P2P,448.61,00
+UPI0040680,2026-12-12,17,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,690.18,00
+UPI0039044,2026-12-12,19,Narmada Co-op Bank,Paisa+,Paisa+ 2.2,Android,P2M,749.54,00
+UPI0097497,2026-12-13,12,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,183.57,00
+UPI0020737,2026-12-12,17,Deccan Bank,PayKart,PayKart 12.1,iOS,P2M,1553.56,00
+UPI0054549,2026-12-12,14,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,55.15,00
+UPI0074048,2026-12-13,12,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,1100.66,00
+UPI0033078,2026-12-12,12,Ganga Bank,PayKart,PayKart 12.1,Android,P2P,1157.91,00
+UPI0017091,2026-12-12,13,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,33.19,00
+UPI0001112,2026-12-12,19,Ganga Bank,PayKart,PayKart 12.1,iOS,P2M,519.93,00
+UPI0073495,2026-12-13,12,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,909.27,00
+UPI0115176,2026-12-13,17,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,142.22,00
+UPI0111481,2026-12-13,19,Deccan Bank,Zippy,Zippy 7.4.0,Android,P2P,2186.22,XY
+UPI0004970,2026-12-12,15,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2M,332.11,00
+UPI0077410,2026-12-13,0,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,396.26,Z9
+UPI0107403,2026-12-13,20,Narmada Co-op Bank,Zippy,Zippy 7.4.0,Android,P2P,303.97,ZM
+UPI0028521,2026-12-12,7,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2P,2671.25,00
+UPI0118072,2026-12-13,17,Kaveri Bank,Paisa+,Paisa+ 2.2,Android,P2M,745.35,00
+UPI0074748,2026-12-13,15,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,73.04,00
+UPI0060405,2026-12-13,14,Ganga Bank,Zippy,Zippy 7.4.0,Android,P2M,131.52,00
+UPI0022482,2026-12-12,14,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2P,576.88,00
+UPI0108517,2026-12-13,12,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,791.83,00
+UPI0113742,2026-12-13,7,Ganga Bank,Zippy,Zippy 7.4.0,Android,P2M,224.71,00
+UPI0114018,2026-12-13,17,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2M,794.26,00
+UPI0102239,2026-12-13,19,Indus Coast Bank,Zippy,Zippy 7.4.0,Android,P2M,67.75,00
+UPI0092278,2026-12-13,1,Sahyadri Bank,Zippy,Zippy 7.3.2,iOS,P2P,416.1,00
+UPI0081653,2026-12-13,18,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2P,5322.59,00
+UPI0066700,2026-12-13,18,Ganga Bank,Paisa+,Paisa+ 2.2,Android,P2P,3991.16,00
+UPI0004906,2026-12-12,22,Narmada Co-op Bank,Zippy,Zippy 7.3.2,iOS,P2M,552.63,Z9
+UPI0049542,2026-12-12,9,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,80.52,U30
+UPI0026268,2026-12-12,8,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2P,277.97,00
+UPI0045473,2026-12-12,13,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2P,969.41,00
+UPI0012980,2026-12-12,14,Sahyadri Bank,PayKart,PayKart 12.1,iOS,P2M,148.93,ZM
+UPI0026970,2026-12-12,19,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2P,815.99,00
+UPI0075155,2026-12-13,11,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,1538.54,00
+UPI0088363,2026-12-13,20,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,645.66,00
+UPI0117515,2026-12-13,18,Sahyadri Bank,Zippy,Zippy 7.4.0,Android,P2P,419.56,00
+UPI0056748,2026-12-12,7,Ganga Bank,PayKart,PayKart 12.1,iOS,P2M,263.65,00
+UPI0077518,2026-12-13,18,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,190.76,U68
+UPI0025444,2026-12-12,14,Ganga Bank,PayKart,PayKart 12.1,Android,P2P,665.25,00
+UPI0064534,2026-12-13,20,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2M,189.15,00
+UPI0013688,2026-12-12,16,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2P,399.83,00
+UPI0087289,2026-12-13,12,Kaveri Bank,Paisa+,Paisa+ 2.2,Android,P2M,61.49,00
+UPI0051127,2026-12-12,11,Indus Coast Bank,Chillar,Chillar 3.8,iOS,P2M,558.79,00
+UPI0038807,2026-12-12,18,Deccan Bank,PayKart,PayKart 12.1,iOS,P2P,198.9,00
+UPI0066075,2026-12-13,10,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2P,421.17,00
+UPI0065510,2026-12-13,19,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,1106.89,U30
+UPI0002255,2026-12-12,10,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,622.27,00
+UPI0042644,2026-12-12,14,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2P,485.72,00
+UPI0080233,2026-12-13,19,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,655.6,00
+UPI0114246,2026-12-13,5,Deccan Bank,Zippy,Zippy 7.4.0,Android,P2M,138.65,00
+UPI0052734,2026-12-12,10,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2P,2326.29,00
+UPI0117923,2026-12-13,18,Deccan Bank,PayKart,PayKart 12.1,Android,P2M,207.94,00
+UPI0036878,2026-12-12,10,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2P,252.54,00
+UPI0002372,2026-12-12,15,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2P,241.21,00
+UPI0020574,2026-12-12,19,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2M,160.9,00
+UPI0026327,2026-12-12,20,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,47.51,U30
+UPI0112400,2026-12-13,7,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2M,898.73,00
+UPI0042958,2026-12-12,20,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2P,232.35,00
+UPI0106318,2026-12-13,14,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,137.16,00
+UPI0073839,2026-12-13,2,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2P,55.97,00
+UPI0102591,2026-12-13,9,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2M,163.57,00
+UPI0017714,2026-12-12,17,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,445.66,00
+UPI0044446,2026-12-12,13,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,271.45,00
+UPI0056262,2026-12-12,9,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,1270.68,00
+UPI0027923,2026-12-12,14,Kaveri Bank,Chillar,Chillar 3.8,Android,P2M,95.15,00
+UPI0034936,2026-12-12,2,Narmada Co-op Bank,Chillar,Chillar 3.8,Android,P2P,804.79,00
+UPI0088403,2026-12-13,9,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2P,318.94,00
+UPI0012637,2026-12-12,18,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,328.73,U68
+UPI0109800,2026-12-13,18,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2P,162.35,00
+UPI0049707,2026-12-12,18,Kaveri Bank,Paisa+,Paisa+ 2.2,Android,P2P,1159.16,00
+UPI0071779,2026-12-13,2,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2P,187.37,00
+UPI0045070,2026-12-12,16,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,542.4,00
+UPI0119859,2026-12-13,9,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,530.55,00
+UPI0115658,2026-12-13,7,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,299.64,00
+UPI0109799,2026-12-13,21,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,42.32,00
+UPI0090061,2026-12-13,9,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,103.37,U16
+UPI0070036,2026-12-13,20,Ganga Bank,Paisa+,Paisa+ 2.2,Android,P2P,5868.78,00
+UPI0063505,2026-12-13,18,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,171.66,00
+UPI0100657,2026-12-13,12,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,448.83,00
+UPI0069799,2026-12-13,17,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,281.51,00
+UPI0030755,2026-12-12,15,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2M,824.2,00
+UPI0008562,2026-12-12,18,Indus Coast Bank,Zippy,Zippy 7.3.2,iOS,P2P,1300.98,00
+UPI0095089,2026-12-13,9,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2M,492.52,00
+UPI0005296,2026-12-12,9,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2P,5207.35,00
+UPI0011100,2026-12-12,13,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2M,1957.23,00
+UPI0017435,2026-12-12,13,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2P,98.5,00
+UPI0022243,2026-12-12,21,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,4687.98,00
+UPI0021831,2026-12-12,22,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,146.39,00
+UPI0119405,2026-12-13,17,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2M,392.53,00
+UPI0070545,2026-12-13,23,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2P,411.01,ZM
+UPI0027915,2026-12-12,12,Sahyadri Bank,Chillar,Chillar 3.8,iOS,P2M,145.23,00
+UPI0035129,2026-12-12,20,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,2608.21,00
+UPI0099499,2026-12-13,6,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2M,166.6,00
+UPI0043547,2026-12-12,9,Narmada Co-op Bank,Zippy,Zippy 7.3.2,iOS,P2P,924.78,00
+UPI0078671,2026-12-13,9,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,656.97,00
+UPI0066308,2026-12-13,1,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2M,1253.64,00
+UPI0110249,2026-12-13,19,Narmada Co-op Bank,Paisa+,Paisa+ 2.2,Android,P2P,258.66,00
+UPI0048249,2026-12-12,20,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,674.19,00
+UPI0044414,2026-12-12,20,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2M,136.86,00
+UPI0044602,2026-12-12,18,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,81.62,00
+UPI0014931,2026-12-12,5,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,357.3,Z9
+UPI0038171,2026-12-12,11,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,463.6,00
+UPI0030827,2026-12-12,11,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,2157.34,00
+UPI0113695,2026-12-13,20,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,683.29,00
+UPI0079166,2026-12-13,17,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,130.27,00
+UPI0102176,2026-12-13,17,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,616.72,00
+UPI0093731,2026-12-13,20,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2M,41.72,00
+UPI0116296,2026-12-13,22,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,154.5,00
+UPI0064068,2026-12-13,21,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2P,358.76,00
+UPI0017741,2026-12-12,11,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2M,152.28,00
+UPI0076017,2026-12-13,19,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,69.0,00
+UPI0072244,2026-12-13,16,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2M,453.24,00
+UPI0100959,2026-12-13,3,Ganga Bank,Chillar,Chillar 3.8,iOS,P2M,5606.79,00
+UPI0013668,2026-12-12,13,Narmada Co-op Bank,Paisa+,Paisa+ 2.2,Android,P2P,581.34,00
+UPI0042039,2026-12-12,10,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2P,640.34,00
+UPI0005130,2026-12-12,8,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,551.81,00
+UPI0053294,2026-12-12,3,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2M,627.84,00
+UPI0009594,2026-12-12,15,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2P,770.48,00
+UPI0049838,2026-12-12,14,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,281.47,00
+UPI0113531,2026-12-13,15,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,165.26,00
+UPI0103300,2026-12-13,21,Deccan Bank,Chillar,Chillar 3.8,Android,P2P,259.65,00
+UPI0019311,2026-12-12,7,Ganga Bank,PayKart,PayKart 12.1,Android,P2P,1539.61,00
+UPI0108594,2026-12-13,20,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2M,218.51,00
+UPI0016387,2026-12-12,14,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2M,242.44,00
+UPI0044683,2026-12-12,10,Kaveri Bank,Chillar,Chillar 3.8,Android,P2M,147.23,00
+UPI0015033,2026-12-12,14,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,301.72,00
+UPI0080634,2026-12-13,15,Kaveri Bank,Chillar,Chillar 3.8,Android,P2M,410.28,00
+UPI0076993,2026-12-13,21,Narmada Co-op Bank,Paisa+,Paisa+ 2.2,Android,P2P,508.69,00
+UPI0102486,2026-12-13,12,Ganga Bank,Paisa+,Paisa+ 2.2,Android,P2P,1039.75,00
+UPI0049551,2026-12-12,11,Kaveri Bank,Chillar,Chillar 3.8,iOS,P2P,489.71,00
+UPI0010047,2026-12-12,11,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,62.01,00
+UPI0074814,2026-12-13,22,Narmada Co-op Bank,Zippy,Zippy 7.3.2,iOS,P2M,55.14,00
+UPI0072126,2026-12-13,18,Sahyadri Bank,Chillar,Chillar 3.8,iOS,P2M,419.43,00
+UPI0029323,2026-12-12,19,Deccan Bank,PayKart,PayKart 12.1,Android,P2P,633.34,00
+UPI0074183,2026-12-13,12,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2M,181.85,00
+UPI0010715,2026-12-12,16,Sahyadri Bank,Chillar,Chillar 3.8,iOS,P2P,2087.41,Z9
+UPI0034961,2026-12-12,7,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2P,1047.06,00
+UPI0047828,2026-12-12,9,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,430.52,00
+UPI0116755,2026-12-13,12,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,527.22,00
+UPI0038739,2026-12-12,8,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2M,88.22,00
+UPI0073984,2026-12-13,14,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,689.36,00
+UPI0070032,2026-12-13,20,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,135.62,00
+UPI0014984,2026-12-12,23,Narmada Co-op Bank,Chillar,Chillar 3.8,Android,P2M,81.41,00
+UPI0060001,2026-12-13,8,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,53.76,00
+UPI0117541,2026-12-13,7,Indus Coast Bank,Paisa+,Paisa+ 2.2,Android,P2P,578.5,00
+UPI0036331,2026-12-12,2,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2P,642.42,00
+UPI0014121,2026-12-12,13,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2P,589.77,00
+UPI0103156,2026-12-13,12,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2P,339.73,00
+UPI0005997,2026-12-12,14,Ganga Bank,Zippy,Zippy 7.3.2,Android,P2P,1825.82,00
+UPI0108498,2026-12-13,2,Kaveri Bank,PayKart,PayKart 12.1,Android,P2P,285.27,00
+UPI0038763,2026-12-12,14,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2P,3162.38,00
+UPI0001623,2026-12-12,13,Deccan Bank,Paisa+,Paisa+ 2.2,iOS,P2M,2070.93,00
+UPI0080436,2026-12-13,21,Kaveri Bank,PayKart,PayKart 12.1,iOS,P2P,358.88,00
+UPI0087873,2026-12-13,10,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,597.44,00
+UPI0001907,2026-12-12,15,Deccan Bank,Zippy,Zippy 7.3.2,iOS,P2M,352.87,00
+UPI0012018,2026-12-12,19,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,280.99,00
+UPI0054203,2026-12-12,8,Indus Coast Bank,Zippy,Zippy 7.3.2,Android,P2M,209.85,00
+UPI0015087,2026-12-12,17,Deccan Bank,Chillar,Chillar 3.8,Android,P2M,953.11,00
+UPI0108282,2026-12-13,20,Sahyadri Bank,Paisa+,Paisa+ 2.2,Android,P2P,779.51,ZM
+UPI0116007,2026-12-13,15,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2P,616.51,00
+UPI0103531,2026-12-13,18,Sahyadri Bank,Chillar,Chillar 3.8,Android,P2M,384.23,00
+UPI0005246,2026-12-12,11,Ganga Bank,PayKart,PayKart 12.1,Android,P2M,164.02,00
+UPI0024632,2026-12-12,21,Narmada Co-op Bank,Zippy,Zippy 7.3.2,Android,P2M,298.75,00
+UPI0031410,2026-12-12,18,Deccan Bank,PayKart,PayKart 12.1,Android,P2M,304.9,ZM
+UPI0102959,2026-12-13,19,Kaveri Bank,Zippy,Zippy 7.3.2,Android,P2P,381.1,00
+UPI0076913,2026-12-13,14,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2M,79.94,00
+UPI0055184,2026-12-12,11,Kaveri Bank,Chillar,Chillar 3.8,Android,P2P,558.56,00
+UPI0021237,2026-12-12,13,Indus Coast Bank,Chillar,Chillar 3.8,Android,P2P,491.35,00
+UPI0015147,2026-12-12,19,Deccan Bank,Paisa+,Paisa+ 2.2,Android,P2M,264.2,00
+UPI0059102,2026-12-12,16,Sahyadri Bank,PayKart,PayKart 12.1,Android,P2M,1110.55,00
+UPI0021940,2026-12-12,5,Sahyadri Bank,Zippy,Zippy 7.3.2,Android,P2M,95.64,00
+UPI0089246,2026-12-13,8,Kaveri Bank,Zippy,Zippy 7.4.0,Android,P2M,472.75,00
+UPI0031644,2026-12-12,11,Ganga Bank,Chillar,Chillar 3.8,Android,P2M,267.17,00
+UPI0020834,2026-12-12,17,Deccan Bank,Paisa+,Paisa+ 2.2,iOS,P2P,936.78,ZM
+UPI0097519,2026-12-13,13,Kaveri Bank,PayKart,PayKart 12.1,Android,P2M,212.69,00
+UPI0110759,2026-12-13,7,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2M,163.51,00
+UPI0013479,2026-12-12,10,Deccan Bank,Chillar,Chillar 3.8,iOS,P2P,220.26,00
+UPI0057030,2026-12-12,12,Narmada Co-op Bank,PayKart,PayKart 12.1,Android,P2P,897.82,00
+UPI0119376,2026-12-13,5,Deccan Bank,Zippy,Zippy 7.3.2,Android,P2M,4205.15,U30
+UPI0049582,2026-12-12,17,Kaveri Bank,Paisa+,Paisa+ 2.2,iOS,P2P,1137.63,00
+UPI0105708,2026-12-13,21,Kaveri Bank,Zippy,Zippy 7.3.2,iOS,P2M,212.54,00
+UPI0071163,2026-12-13,22,Deccan Bank,Chillar,Chillar 3.8,iOS,P2M,101.0,U68
+UPI0119174,2026-12-13,15,Ganga Bank,Paisa+,Paisa+ 2.2,Android,P2M,30.4,00
+UPI0107263,2026-12-13,6,Indus Coast Bank,PayKart,PayKart 12.1,Android,P2M,511.82,Z9
+UPI0038539,2026-12-12,7,Ganga Bank,PayKart,PayKart 12.1,Android,P2P,3434.41,00
