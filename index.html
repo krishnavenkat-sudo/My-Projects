@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Interview Daily Coach</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EPM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">PM</span><div><div class="brand-title">Interview Daily Coach</div><div class="brand-sub" id="brandSub"></div></div></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="today" class="active">Today</button>
+    <button data-tab="plan">6-week plan</button>
+    <button data-tab="practise">Practise</button>
+    <button data-tab="director">Director roles</button>
+    <button data-tab="ai">AI PM depth</button>
+    <button data-tab="checklist">Domain checklist</button>
+    <button data-tab="tracker">Tracker</button>
+    <button data-tab="library">Library</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-today" class="tab active"></section>
+  <section id="tab-plan" class="tab"></section>
+  <section id="tab-practise" class="tab"></section>
+  <section id="tab-director" class="tab"></section>
+  <section id="tab-ai" class="tab"></section>
+  <section id="tab-checklist" class="tab"></section>
+  <section id="tab-tracker" class="tab"></section>
+  <section id="tab-library" class="tab"></section>
+  <section id="tab-settings" class="tab"></section>
+</main>
+
+<!-- Practice drill dialog -->
+<div class="modal-backdrop" id="drill" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="drillQ">
+    <button class="modal-close" id="drillClose" aria-label="Close">×</button>
+    <div id="drillBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data/plan-data.js"></script>
+<script src="data/ai-pm-track.js"></script>
+<script src="data/director-track.js"></script>
+<script src="data/daily-extras.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
