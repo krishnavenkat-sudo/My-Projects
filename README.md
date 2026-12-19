@@ -1,89 +1,83 @@
-# Geofence Offer Lab: A/B test location-triggered offers, then find why redemptions are low
+# ChargeLedger: payment retries that never double-charge
 
-> Geofenced offers brought 21% more drivers back to charge, a clear win. But store partners say hardly anyone redeems. Both are true. This lab proves the lift with a proper A/B test, then traces exactly where the offers die and what fixing it is worth.
+> Payment APIs time out. Sometimes the card was already charged when the timeout hits. Retry naively and you charge the driver twice; don't retry and you lose the revenue. ChargeLedger shows the safe pattern: idempotency keys, smart retries and end-of-day reconciliation, side by side with the naive one on the same day of traffic.
 
-![Geofence Offer Lab report](docs/report.png)
+![ChargeLedger report](docs/report.png)
 
 ## The problem
 
-Location-triggered offers sit between two customers with different goals:
+When an EV driver unplugs, the network captures the payment. In the real world the gateway call fails in five ways, and each needs different handling:
 
-- The **charging network** wants drivers to come back and charge again.
-- The **store partner** next to the charger wants footfall and redemptions, which is how the partnership pays for itself.
+| What happened | Example | Right move |
+|---|---|---|
+| Timeout **after** the charge went through | Response lost on the way back | Retry with the **same idempotency key**; the gateway replays the original result |
+| Timeout before processing | Request lost | Retry with the same key, with backoff |
+| Gateway unavailable | HTTP 503 | Retry with exponential backoff and jitter |
+| Soft decline | Insufficient funds | **Don't hammer it.** Park it and retry next day (dunning) |
+| Hard decline | Card closed or stolen | Never retry; ask the driver for another card |
 
-A launch can win for one and fail the other. If you only report the network's metric, the partner quietly leaves. If you only listen to the partner, you might kill a feature that works.
+The first row is what makes payments hard. From the client's side, a timeout after commit looks exactly like a timeout before commit.
 
 ## Why it matters
 
-I launched geofencing-led personalised engagement at a US EV charging network, and it grew charging users 22%. The next question from partners was predictable: *"great, but why aren't people using the offers in our store?"* This project rebuilds that situation with synthetic data and answers it with numbers rather than opinions.
+- **Double charges** are the fastest way to lose a customer's trust, and each becomes a support ticket, a refund and sometimes a chargeback.
+- **Unpaid sessions** are pure revenue leakage. The electricity is gone either way.
+- **Hammering declined cards** gets you flagged: card networks charge fees for excessive retries on declined transactions.
+
+I've owned payment integrations for a US EV charging network and production reliability for a ~40M card platform. This is the class of bug that never shows up in a demo and always shows up in month-end reconciliation.
 
 ## How it works
 
-1. **Simulate a randomised experiment.** 12,000 drivers arrive at six stations. Half get a geofenced push offer, half get nothing. Each station has its own charger type (DC fast or L2), walking distance to the store and store hours.
-2. **Read out the A/B test properly.** Two-proportion z-test on 14-day return-to-charge, 95% confidence interval, p-value, and a power check (how many drivers per group were needed to detect a 10% lift). All of it is stdlib Python, no stats packages.
-3. **Walk the offer funnel.** Delivered → opened → walked into store → redeemed. The biggest leak is visible right away: 79% of pushes are never opened.
-4. **Find where opened offers die.** Compare redemption across store-closed sends, short DC sessions and long walks.
-5. **Price the fixes.** Re-run the same drivers, with the same random seed, with each fix applied cumulatively, so the difference comes from the fix and not from noise.
-
-Four problems are hidden in the data:
-
-| Problem | Why it happens | Fix |
-|---|---|---|
-| Push sent on arrival | Driver is plugging in and paying; phone goes back in the pocket | Send 10 minutes into the session |
-| Offers sent when the store is closed | Geofence doesn't know store hours | Suppress outside opening hours |
-| DC fast sessions are ~20 min | No time to walk over, browse and come back | "Grab & go" order-ahead offer at DC sites |
-| Store 200+ m away | Too far to bother | Site-specific offer or partner choice (next step) |
+1. **A deliberately flaky gateway** (`gateway.py`) charges real (simulated) money and fails in all five ways above, from a fixed random seed. Amounts are integer paise, never floats.
+2. **Two clients** charge the same 4,000 sessions:
+   - *Naive*: retry on any error, no idempotency key.
+   - *Safe*: one idempotency key per session (`session-S01234`), retry only retryable errors with exponential backoff and jitter, park soft declines for a next-day dunning run with a new key, never retry hard declines.
+3. **Resolve, don't guess.** When the safe client gives up with an unknown outcome, it looks the key up at the gateway before marking anything failed.
+4. **End-of-day reconciliation** (`reconcile.py`) compares our ledger with the gateway's settlement file and classifies every break: double charged (refund it), charged but marked failed (fix the ledger) and unpaid (re-attempt or collect).
 
 ## Sample output
 
 ```text
-$ python -m offerlab
-A/B TEST: did geofenced offers bring drivers back to charge?
-  control 30.1%  vs  treatment 36.3%  -> +21% relative (95% CI +4.5 to +7.9 pp, p=5.8e-13)
-  sample needed for a 10% lift: 3,746/group; we have 5,972  -> adequately powered
+$ python -m chargeledger
+One day at a charging network: 4,000 sessions, ₹3,244,797 to collect.
+Same drivers, same cards, same flaky gateway. Two ways to charge them:
 
-OFFER FUNNEL (treatment)
-  Push delivered        5,544    93% of previous step
-  Push opened           1,183    21% of previous step
-  Walked into store       407    34% of previous step
-  Redeemed                298    73% of previous step
-  => only 5.0% of drivers redeem: the store partners are right
-
-WHERE OPENED OFFERS DIE
-  Store closed when offer sent        15% of opens   redeem   0%  vs 30% elsewhere
-  DC fast charge (short session)      49% of opens   redeem  17%  vs 33% elsewhere
-  Store > 200 m from charger          35% of opens   redeem  14%  vs 31% elsewhere
-
-WHAT-IF (same drivers, fixes applied cumulatively)
-  Today: push on arrival, all hours, all sites           redemption  5.0%    5.4 per 100 pushes
-  Fix 1: send push 10 min into the session               redemption 10.7%   11.5 per 100 pushes
-  Fix 2: + suppress offers when the store is closed      redemption 10.7%   13.4 per 100 pushes
-  Fix 3: + DC sites get a 'grab & go' order-ahead offer  redemption 15.6%   19.6 per 100 pushes
+                                               Naive retry      Idempotent retry
+  Gateway calls                                      4,964                 4,687
+  Sessions matched in reconciliation                 3,659                 3,895
+  Drivers charged twice (or more)                      151                     0
+  Refunds owed for double charges                 ₹133,157                    ₹0
+  Charged, but our system says failed                    1                     0
+  Unpaid sessions (revenue leakage)        189  (₹152,946)        105  (₹82,400)
+  Same-day retries on declined cards                   367                     0
+  Recovered by next-day dunning                          0                    79
 ```
 
-Three product changes, no new incentive spend, and redemption goes from 5% to over 15%.
+The safe flow makes **fewer** gateway calls, charges nobody twice, and collects more, because next-day dunning recovers soft declines that same-day hammering never would.
 
 ## Run it
 
 Python 3.10+, nothing to install.
 
 ```bash
-python -m offerlab                       # A/B readout, funnel, leaks, what-ifs, docs/report.html
-python -m unittest discover -s tests -t .
+python -m chargeledger                      # side-by-side comparison + docs/report.html
+python -m unittest discover -s tests -t .   # includes a gateway that loses EVERY response
 ```
+
+The key test: a gateway that charges the card and then loses every single response. With the idempotency key, the card is charged exactly once across all retries. Without it, every retry is another charge.
 
 ## Product decisions worth talking about
 
-- **Pick the primary metric before the test.** Return-to-charge is the network's metric; redemption is the partner's. Both go in the readout, one as primary and one as a guardrail, decided before launch rather than after.
-- **Fix 2 doesn't raise redemption, and that's the point.** It sends 15% fewer pushes for the same redemptions. That cuts notification fatigue and opt-outs, the guardrail metric that silently kills push programs.
-- **Power before you launch.** Detecting a 10% lift needed ~3,700 drivers per group. Running the test on one station for a week would have produced noise and a confident-sounding wrong answer.
-- **Seed-matched what-ifs are a cheap planning tool, not proof.** The next step is to A/B test the timing fix itself, because the simulation only shows what's worth testing.
+- **Idempotency is a product requirement, not an engineering detail.** "A driver is never charged twice for one session" belongs in the PRD with an owner and a metric.
+- **The key's scope is a design decision.** One key per session for the original attempt, a *new* key for the next-day dunning attempt, because that is a genuinely new payment intent.
+- **Reconciliation is the safety net, not the plan.** It catches what slips through, but if it finds double charges every day, the retry design is broken.
+- **Retry policy is also a cost and compliance policy.** Backoff protects the gateway during an outage; not retrying declines protects you from network fees.
 
 ## What I'd build next
 
-- Heterogeneous lift by driver segment (commuter vs. road-tripper) to target offers where they change behaviour.
-- A multi-armed bandit choosing offer type per site instead of one fixed offer.
-- Partner-facing dashboard: redemptions, attributed basket value and cost per visit, so the partnership renews itself.
+- Pre-authorisation at plug-in with capture at unplug, the common EV charging pattern, including partial captures and releasing unused holds.
+- Webhook handling with deduplication by event ID and out-of-order delivery.
+- A reconciliation dashboard for finance: breaks by type, ageing and auto-resolution rate.
 
 ---
 
