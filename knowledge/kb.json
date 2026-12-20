@@ -1,0 +1,46 @@
+{
+  "fees-annual": {
+    "title": "Annual fee",
+    "text": "The Demo Bank Platinum card has an annual fee of ₹999 plus GST. The fee is waived if you spend ₹1,50,000 or more in the card year. The waiver is applied automatically in the statement after the card anniversary."
+  },
+  "fees-late": {
+    "title": "Late payment charges",
+    "text": "If the minimum amount due is not paid by the due date, a late payment charge applies: ₹0 for a balance up to ₹500, ₹500 for ₹501 to ₹10,000, and ₹950 above ₹10,000. Interest of 3.5% per month is charged on the outstanding balance from the transaction date. Paying the full statement balance by the due date avoids interest."
+  },
+  "billing-cycle": {
+    "title": "Statement and due date",
+    "text": "Your statement is generated on the 12th of every month. The payment due date is 20 days after the statement date. You can change your statement date once every 6 months from the app under Card Settings."
+  },
+  "rewards": {
+    "title": "Reward points",
+    "text": "You earn 2 reward points for every ₹150 spent. Fuel, rent and wallet loads do not earn points. Points are worth ₹0.25 each when redeemed against the statement, and expire 3 years after they are earned. Redeem from the app under Rewards."
+  },
+  "block-card": {
+    "title": "Lost or stolen card",
+    "text": "If your card is lost or stolen, block it immediately in the app under Card Settings, or call 1800-000-0000 (24x7). Blocking is instant and free. A replacement card is sent free of charge within 7 working days. You are not liable for fraudulent transactions reported within 3 days of receiving the bank's alert."
+  },
+  "dispute": {
+    "title": "Disputing a transaction",
+    "text": "To dispute a transaction you don't recognise or that was charged incorrectly, raise a dispute in the app within 30 days of the statement date. We give a temporary credit for disputes above ₹2,000 within 10 working days while we investigate with the merchant. Most disputes are resolved within 45 days."
+  },
+  "emi": {
+    "title": "Convert to EMI",
+    "text": "Purchases of ₹2,500 or more can be converted to EMI within 30 days of the transaction. Tenures of 3, 6, 9 and 12 months are available at 1.25% per month, with a one-time processing fee of 1% (minimum ₹199). Conversion can be done in the app under the transaction."
+  },
+  "international": {
+    "title": "Using the card abroad",
+    "text": "International transactions are off by default. Turn them on in the app under Card Settings, Usage Controls. A foreign currency markup of 3.5% plus GST applies to every international or foreign-currency transaction."
+  },
+  "limit-increase": {
+    "title": "Credit limit increase",
+    "text": "You may receive a pre-approved limit increase offer in the app after 6 months of on-time payments. You can also request an increase by submitting your latest income proof. Requests are reviewed within 5 working days."
+  },
+  "cash": {
+    "title": "Cash withdrawal",
+    "text": "Cash withdrawal at ATMs is allowed up to 40% of your credit limit. A fee of 2.5% (minimum ₹500) applies, and interest is charged from the day of withdrawal with no interest-free period."
+  },
+  "security": {
+    "title": "Security: OTP, PIN and CVV",
+    "text": "Demo Bank will never ask for your OTP, PIN, CVV or full card number by phone, SMS, email or chat. Never share them with anyone, including people claiming to be from the bank."
+  }
+}
