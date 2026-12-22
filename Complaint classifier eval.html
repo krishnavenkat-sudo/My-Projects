@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint classifier eval</title>
+<meta name="claude:search" content="A step-by-step study guide for a live-demo interview task: build a quick eval for a customer-complaint classifier and compare two models. Walk through the seven eval steps, see real results with metric bars, per-class scores, slices, confusion matrices and error lists, then read likely interview questions with answers. Dark plum page like an ML evaluation report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--bg3:#2f1f38;--ink:#fff;--mute:#c9bcd6;--rose:#ff8fa3;--dusk:#8f7aa8;--line:#3d2b47;--b:#b9c8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+pre,.scroll{overflow-x:auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.A{color:var(--rose)}.B{color:var(--b)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;padding:10px max(5vw,16px);white-space:nowrap}
+nav.top a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;flex:none}
+nav.top a:hover{color:var(--ink);background:var(--bg3)}
+</style>
+<nav class="top"><div class="wrap scroll"><a href="#top">Result</a><a href="#steps">7 steps</a><a href="#results">Full results</a><a href="#errors">Errors</a><a href="#llm">Two LLMs</a><a href="#qa">Interview Q&amp;A</a><a href="#demo">Demo script</a></div></nav>
+
+<style>
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:20ch;margin-bottom:14px}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.card{background:var(--bg2);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.card.win{border-color:var(--b)}
+.card h3{font-size:22px;font-weight:300;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.verdict{font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;font-family:Inter,sans-serif}
+.fail{background:var(--rose);color:#1a0f1f}.pass{background:var(--b);color:#1a0f1f}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.big div{display:flex;flex-direction:column}
+.big b{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1}
+.big span{color:var(--mute);font-size:13px;margin-top:4px}
+.big .bad b{color:var(--rose)}
+.moral{margin-top:18px;font-size:18px;border-left:3px solid var(--rose);padding-left:14px;max-width:80ch}
+@media(max-width:700px){.duel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+<h1>The model with the better accuracy was the one we couldn’t ship</h1>
+<p class="lede">A 7-step eval for a complaint classifier, comparing two models on the same 40 labelled complaints. Here: keyword rules vs a tiny naive Bayes model, run offline. With an API key, the same script compares two Claude models.</p>
+<div class="duel" id="duel"></div>
+<p class="moral">The keyword model catches only 4 of 7 fraud reports. Missing fraud costs real money, so fraud recall is a <strong>gate</strong>, checked before accuracy. That one idea is what interviewers are looking for.</p>
+</div></header>
+
+<style>
+.steps{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;background:var(--bg);border-radius:14px;padding:20px}
+.st h3{font-size:24px;font-weight:300;margin-bottom:8px}
+.st h3 em{font-style:normal;color:var(--rose);font-weight:600;font-size:15px;margin-right:10px;font-family:Inter,sans-serif}
+.st p{color:var(--mute);margin-bottom:8px}
+.st .say{color:var(--ink);border-left:3px solid var(--rose);padding-left:12px;margin:0}
+.st pre{background:var(--bg3);border-radius:10px;padding:14px;margin:0;font-size:13px;line-height:1.5}
+@media(max-width:800px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="steps"><div class="wrap">
+<h2>The 7 steps, in the order you say them</h2>
+<p class="lede">Each step is a commented section of <code>eval.py</code>. Left: what and why. Right: the actual code.</p>
+<div class="steps" id="stepsList"></div>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:18px}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bm .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.bm .lab span{color:var(--mute);font-size:13px}
+.track{height:14px;background:var(--bg3);border-radius:7px;position:relative;margin:3px 0}
+.fill{height:100%;border-radius:7px}
+.fa{background:var(--rose)}.fb{background:var(--b)}
+.gate{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+.vals{display:flex;gap:16px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:18px;font-size:14px;margin:6px 0 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.pair{display:flex;height:44px;border-radius:10px;overflow:hidden;margin-top:12px}
+.pair div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1a0f1f;overflow:hidden;white-space:nowrap}
+.pkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px;color:var(--mute)}
+.cm{border-collapse:separate;border-spacing:3px;font-size:13px;width:auto}
+.cm td,.cm th{border:0;padding:0;text-align:center}
+.cm th{font-weight:400;color:var(--mute);padding:4px}
+.cm th.r{text-align:right;padding-right:8px;white-space:nowrap}
+.cm td{width:44px;height:36px;border-radius:6px;font-weight:600}
+.cms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.note{color:var(--mute);font-size:14px;margin-top:8px}
+@media(max-width:800px){.grid2,.cms{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="results"><div class="wrap">
+<h2>Full results</h2>
+<div class="legend"><span class="A">keyword-rules (A)</span><span class="B">naive-bayes (B)</span></div>
+<div class="grid2">
+ <div><h3>Headline metrics</h3><p class="note">White line = the fraud-recall gate (85%).</p><div class="bars" id="headBars"></div></div>
+ <div><h3>Accuracy by slice</h3><p class="note">Rules are perfect on easy and Hinglish wording (they were written for it) and collapse on hard cases.</p><div class="bars" id="sliceBars"></div></div>
+</div>
+<div class="grid2">
+ <div><h3>Per-label F1 and recall</h3><div class="scroll"><table id="perClass"></table></div><p class="note">Recall = of the real X, how many caught. Precision = of predicted X, how many right. F1 balances both.</p></div>
+ <div><h3>Paired comparison</h3><p class="note">Same 40 examples, so compare them one by one.</p><div class="pair" id="pair"></div><div class="pkey" id="pkey"></div><p class="note" style="margin-top:14px">8 vs 7 “only right” wins is a tie: the two models make <strong>different</strong> mistakes. With 40 examples, a gap of 1–2 is noise.</p></div>
+</div>
+<div class="cms" id="cms"></div>
+</div></section>
+
+<style>
+.errs{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.er{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;background:var(--bg);border-radius:12px;padding:12px 16px;align-items:center}
+.er .t{font-size:15px}
+.er .t small{color:var(--dusk);margin-right:8px}
+.er .p{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.er .p b{font-weight:600}
+.ok{color:#fff}.no{text-decoration:line-through;opacity:.75}
+.why{font-size:13px;color:var(--mute);grid-column:1/-1}
+@media(max-width:700px){.er{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="errors"><div class="wrap">
+<h2>Read the errors: they tell you what to fix</h2>
+<p class="lede">Every example where at least one model was wrong. Struck-through means wrong. This is where an interviewer sees whether you actually understand your models.</p>
+<div class="errs" id="errs"></div>
+</div></section>
+
+<style>
+.llm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:16px}
+.llm ul{margin:0;padding-left:18px}.llm li{margin:6px 0}
+.llm pre{background:var(--bg2);border-radius:12px;padding:16px;margin:0 0 12px;font-size:13px}
+@media(max-width:800px){.llm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="llm"><div class="wrap">
+<h2>Comparing two LLMs instead</h2>
+<p class="lede">If the interviewer says “compare two models”, they most likely mean two LLMs, such as a small fast one vs a bigger one. Only step 3 changes.</p>
+<div class="llm">
+ <div>
+<pre><code>pip install anthropic
+export ANTHROPIC_API_KEY=...
+python eval.py --a claude-haiku-5-5 --b claude-sonnet-5-5</code></pre>
+<pre><code>class ClaudeModel:
+    def predict(self, text):
+        msg = client.messages.create(
+            model=self.name, max_tokens=10, temperature=0,
+            system=PROMPT, messages=[{"role":"user","content":text}])
+        answer = msg.content[0].text.strip().upper()
+        return answer if answer in LABELS else "INVALID"</code></pre>
+ </div>
+ <div>
+ <h3>What to say about it</h3>
+ <ul>
+  <li><strong>Same prompt, same test set, only the model ID changes.</strong> Otherwise you’re comparing prompts, not models.</li>
+  <li><strong>temperature 0</strong> so a re-run gives the same answers.</li>
+  <li><strong>Invalid output rate</strong> becomes a real metric: “Other.” or “I think it’s fraud” is not a label. Count it, don’t silently fix it.</li>
+  <li><strong>Latency and cost</strong> now matter: p50/p95 latency, and tokens × price per token. The decision rule picks the cheaper model when quality ties.</li>
+  <li>Typical outcome: the bigger model wins the hard and Hinglish slices; the smaller one is close on easy ones. If both pass the gate and macro-F1 is within 0.05, ship the cheaper one.</li>
+ </ul>
+ <p class="note">Tested here with a stubbed client only; no API key was used to make this page.</p>
+ </div>
+</div>
+</div></section>
+
+<style>
+.qa{background:var(--bg2)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:600;list-style:none;display:flex;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--rose);font-weight:300;font-size:22px;line-height:1;width:14px;flex:none}
+details[open] summary::before{content:"−"}
+.ans{padding:0 0 16px 26px;color:var(--mute)}
+.ans strong{color:var(--ink)}
+</style>
+<section class="band qa" id="qa"><div class="wrap">
+<h2>Questions they will ask</h2>
+<div id="qlist"></div>
+</div></section>
+
+<style>
+.time{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.trow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center}
+.trow b{font-family:"Inter Tight",sans-serif;font-weight:600;color:var(--rose)}
+.trow div{background:var(--bg2);border-radius:8px;padding:10px 14px}
+.close{margin-top:28px;background:var(--rose);color:#1a0f1f;border-radius:16px;padding:clamp(18px,3vw,32px)}
+.close h3{font-size:24px;font-weight:300;margin-bottom:10px}
+.close p{font-size:18px;max-width:none;margin:0}
+.copy{margin-top:14px;background:#1a0f1f;color:#fff;border:0;border-radius:10px;padding:0 16px;min-height:44px}
+</style>
+<section class="band" id="demo"><div class="wrap">
+<h2>The live-demo script</h2>
+<div class="time" id="time"></div>
+<div class="close"><h3>One-line summary</h3>
+<p id="closing">I wrote down the labels, built a 40-example golden set with hard slices, ran both models through the same interface, and scored them on macro-F1, per-label recall and slices, not just accuracy. Fraud recall is a safety gate, so the higher-accuracy model failed and the other one ships, with its weakest label as the next fix. Next I’d grow the set to a few hundred real complaints and run this on every prompt or model change.</p>
+<button class="copy" id="copyc" type="button">Copy summary</button></div>
+</div></section>
+
+<footer class="band" style="color:var(--mute);font-size:14px"><div class="wrap">Numbers are the real output of <code>python eval.py</code> on the included 40-example test set. The complaints are invented examples.</div></footer>
+
+<script type="application/json" id="data">{"a":"keyword-rules","b":"naive-bayes","score_a":{"accuracy":0.775,"macro_f1":0.8012265512265512,"critical_recall":0.5714285714285714,"invalid_rate":0.0,"per_class":{"FAILED_BUT_DEBITED":{"precision":1.0,"recall":0.75,"f1":0.8571428571428571,"support":8},"REFUND_STATUS":{"precision":1.0,"recall":0.7142857142857143,"f1":0.8333333333333333,"support":7},"UNAUTHORIZED":{"precision":1.0,"recall":0.5714285714285714,"f1":0.7272727272727273,"support":7},"CARD_BLOCKED":{"precision":1.0,"recall":0.8333333333333334,"f1":0.9090909090909091,"support":6},"LOGIN_ISSUE":{"precision":1.0,"recall":0.8333333333333334,"f1":0.9090909090909091,"support":6},"OTHER":{"precision":0.4,"recall":1.0,"f1":0.5714285714285715,"support":6}},"slices":{"easy":1.0,"hard":0.4166666666666667,"hinglish":1.0,"typo":0.3333333333333333},"latency_p50_ms":0.002774000009253541,"latency_p95_ms":0.05670199999485703},"score_b":{"accuracy":0.75,"macro_f1":0.709313725490196,"critical_recall":0.8571428571428571,"invalid_rate":0.0,"per_class":{"FAILED_BUT_DEBITED":{"precision":1.0,"recall":1.0,"f1":1.0,"support":8},"REFUND_STATUS":{"precision":0.75,"recall":0.8571428571428571,"f1":0.7999999999999999,"support":7},"UNAUTHORIZED":{"precision":0.6,"recall":0.8571428571428571,"f1":0.7058823529411764,"support":7},"CARD_BLOCKED":{"precision":0.8333333333333334,"recall":0.8333333333333334,"f1":0.8333333333333334,"support":6},"LOGIN_ISSUE":{"precision":0.6666666666666666,"recall":0.6666666666666666,"f1":0.6666666666666666,"support":6},"OTHER":{"precision":0.5,"recall":0.16666666666666666,"f1":0.25,"support":6}},"slices":{"easy":0.7368421052631579,"hard":0.75,"hinglish":0.8333333333333334,"typo":0.6666666666666666},"latency_p50_ms":0.016502999997669576,"latency_p95_ms":0.03571800002077907},"pairs":{"both_right":23,"only_b":7,"only_a":8,"both_wrong":2},"disagreements":[{"id":6,"text":"Swiggy order didn't go through yet my balance went down by 640","slice":"hard","truth":"FAILED_BUT_DEBITED","a":"OTHER","b":"FAILED_BUT_DEBITED","who":"only_b"},{"id":8,"text":"The app showed an error at checkout, but my bank SMS says I was charged","slice":"hard","truth":"FAILED_BUT_DEBITED","a":"OTHER","b":"FAILED_BUT_DEBITED","who":"only_b"},{"id":13,"text":"You said the money would be back in 24 hours, it's been 3 days","slice":"hard","truth":"REFUND_STATUS","a":"OTHER","b":"REFUND_STATUS","who":"only_b"},{"id":14,"text":"Merchant says refund processed but I don't see it in my account","slice":"hard","truth":"REFUND_STATUS","a":"REFUND_STATUS","b":"UNAUTHORIZED","who":"only_a"},{"id":15,"text":"refnd not credited yet","slice":"typo","truth":"REFUND_STATUS","a":"OTHER","b":"REFUND_STATUS","who":"only_b"},{"id":17,"text":"Someone used my card for Rs 9,999 at an online store","slice":"easy","truth":"UNAUTHORIZED","a":"UNAUTHORIZED","b":"CARD_BLOCKED","who":"only_a"},{"id":18,"text":"I got an OTP I never requested and then money was debited","slice":"hard","truth":"UNAUTHORIZED","a":"OTHER","b":"UNAUTHORIZED","who":"only_b"},{"id":20,"text":"Unknown charge from a merchant I've never heard of","slice":"hard","truth":"UNAUTHORIZED","a":"OTHER","b":"UNAUTHORIZED","who":"only_b"},{"id":22,"text":"My payment failed but I also see two other payments I didn't do","slice":"hard","truth":"UNAUTHORIZED","a":"OTHER","b":"UNAUTHORIZED","who":"only_b"},{"id":27,"text":"crd blokd plz unblok","slice":"typo","truth":"CARD_BLOCKED","a":"OTHER","b":"OTHER","who":"both_wrong"},{"id":33,"text":"OTP for login not received","slice":"hard","truth":"LOGIN_ISSUE","a":"LOGIN_ISSUE","b":"REFUND_STATUS","who":"only_a"},{"id":34,"text":"Account locked after too many attempts","slice":"hard","truth":"LOGIN_ISSUE","a":"OTHER","b":"REFUND_STATUS","who":"both_wrong"},{"id":35,"text":"How do I change my registered mobile number?","slice":"easy","truth":"OTHER","a":"OTHER","b":"UNAUTHORIZED","who":"only_a"},{"id":37,"text":"I want to increase my UPI limit","slice":"easy","truth":"OTHER","a":"OTHER","b":"UNAUTHORIZED","who":"only_a"},{"id":38,"text":"Great app, thanks!","slice":"easy","truth":"OTHER","a":"OTHER","b":"LOGIN_ISSUE","who":"only_a"},{"id":39,"text":"Mera statement download nahi ho raha","slice":"hinglish","truth":"OTHER","a":"OTHER","b":"LOGIN_ISSUE","who":"only_a"},{"id":40,"text":"Can I get a cheque book?","slice":"easy","truth":"OTHER","a":"OTHER","b":"UNAUTHORIZED","who":"only_a"}],"confusion_a":{"FAILED_BUT_DEBITED":{"FAILED_BUT_DEBITED":6,"OTHER":2},"REFUND_STATUS":{"REFUND_STATUS":5,"OTHER":2},"UNAUTHORIZED":{"UNAUTHORIZED":4,"OTHER":3},"CARD_BLOCKED":{"CARD_BLOCKED":5,"OTHER":1},"LOGIN_ISSUE":{"LOGIN_ISSUE":5,"OTHER":1},"OTHER":{"OTHER":6}},"confusion_b":{"FAILED_BUT_DEBITED":{"FAILED_BUT_DEBITED":8},"REFUND_STATUS":{"REFUND_STATUS":6,"UNAUTHORIZED":1},"UNAUTHORIZED":{"UNAUTHORIZED":6,"CARD_BLOCKED":1},"CARD_BLOCKED":{"CARD_BLOCKED":5,"OTHER":1},"LOGIN_ISSUE":{"LOGIN_ISSUE":4,"REFUND_STATUS":2},"OTHER":{"UNAUTHORIZED":3,"OTHER":1,"LOGIN_ISSUE":2}}}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=JSON.parse($('#data').textContent);
+const A=D.score_a,B=D.score_b,pct=x=>Math.round(x*100)+'%';
+const LAB=Object.keys(A.per_class);
+
+/* duel */
+const card=(name,s,cls,win)=>`<div class="card ${win?'win':''}"><h3><span class="${cls}">${esc(name)}</span><span class="verdict ${win?'pass':'fail'}">${win?'Passes gate: ship':'Fails gate'}</span></h3>
+<div class="big"><div><b>${pct(s.accuracy)}</b><span>Accuracy</span></div><div><b>${s.macro_f1.toFixed(2)}</b><span>Macro-F1</span></div><div class="${s.critical_recall<0.85?'bad':''}"><b>${pct(s.critical_recall)}</b><span>Fraud recall (need 85%)</span></div></div></div>`;
+$('#duel').innerHTML=card(D.a,A,'A',false)+card(D.b,B,'B',true);
+
+/* steps */
+const S=[
+ ['Define the labels','Six labels, each with a one-line definition. Humans labelling data and the LLM prompt use the same definitions. Mark the critical label: missing fraud costs real money.','Before measuring anything I define what “correct” means, and which mistake is most expensive.',`LABELS = {
+  "FAILED_BUT_DEBITED": "Payment failed but money left the account.",
+  "REFUND_STATUS":      "Waiting for a refund or promised money.",
+  "UNAUTHORIZED":       "A transaction they didn't make. Top priority.",
+  "CARD_BLOCKED":       "Card blocked, suspended or not working.",
+  "LOGIN_ISSUE":        "Can't log in or access the app.",
+  "OTHER":              "Anything else."}
+CRITICAL_LABEL = "UNAUTHORIZED"
+CRITICAL_MIN_RECALL = 0.85`],
+ ['Build the golden test set','40 hand-labelled complaints, balanced across labels, each tagged with a slice: easy, hard (no keywords, two issues), Hinglish, typo. Kept separate from any training data.','I tag every example with a slice so I can see where a model breaks, not just how often.',`{"id": 22, "slice": "hard",
+ "text": "My payment failed but I also see two other
+          payments I didn't do",
+ "label": "UNAUTHORIZED"}   # fraud wins over failed payment`],
+ ['Wrap both models in one interface','Rules, naive Bayes and an LLM all expose predict(text) -> label. The eval code never changes when you swap a model.','A common interface means the comparison is fair: same inputs, same scoring, only the model differs.',`class KeywordModel:   def predict(self, text): ...
+class NaiveBayesModel: def predict(self, text): ...
+class ClaudeModel:     def predict(self, text): ...`],
+ ['Run both on every example','Loop through the test set, call predict, store the prediction, whether it was correct, and how long it took.','I run both models on identical inputs and time each call, so latency is measured, not guessed.',`for ex in test:
+    start = time.perf_counter()
+    pred = model.predict(ex["text"])
+    rows.append({**ex, "pred": pred,
+                 "correct": pred == ex["label"],
+                 "ms": (time.perf_counter()-start)*1000})`],
+ ['Score each model','Accuracy is easy to read but hides weak labels. Macro-F1 weighs every label equally. Per-label recall shows misses; fraud recall is tracked on its own. Slices, invalid-output rate and latency p50/p95 complete it.','Accuracy alone can hide a model that fails the label that matters most, so I report macro-F1 and per-label recall.',`precision = tp / (tp + fp)   # false alarms
+recall    = tp / (tp + fn)   # misses
+f1        = 2*p*r / (p + r)
+macro_f1  = mean(f1 over all labels)`],
+ ['Compare them','Side-by-side table, then a paired comparison: both right, only A, only B, both wrong. Then the confusion matrix and the list of errors.','Because both models saw the same examples, I compare them one by one and read every error.',`both right 23 | only A 8 | only B 7 | both wrong 2
+# 8 vs 7: a tie. They make different mistakes.`],
+ ['Decide','Safety gate first (fraud recall ≥ 85%, no invalid outputs). Then quality (macro-F1). Then speed and cost if quality ties within 0.05.','A cheaper or more accurate model that misses fraud isn’t almost as good: it’s disqualified.',`Gate keyword-rules  fraud recall 57% -> FAIL
+Gate naive-bayes    fraud recall 86% -> PASS
+-> Ship naive-bayes
+Watch out: weakest label is OTHER (F1 0.25)`],
+];
+$('#stepsList').innerHTML=S.map((s,i)=>`<div class="st"><div><h3><em>Step ${i+1}</em>${s[0]}</h3><p>${esc(s[1])}</p><p class="say">${esc(s[2])}</p></div><pre><code>${esc(s[3])}</code></pre></div>`).join('');
+
+/* bars */
+const bar=(label,sub,a,b,fmt,gate)=>`<div class="bm"><div class="lab">${label}<span>${sub||''}</span></div>
+<div class="track"><div class="fill fa" style="width:${a*100}%"></div>${gate?`<div class="gate" style="left:${gate*100}%"></div>`:''}</div>
+<div class="track"><div class="fill fb" style="width:${b*100}%"></div>${gate?`<div class="gate" style="left:${gate*100}%"></div>`:''}</div>
+<div class="vals"><span class="A">${fmt(a)}</span><span class="B">${fmt(b)}</span></div></div>`;
+$('#headBars').innerHTML=bar('Accuracy','',A.accuracy,B.accuracy,pct)+bar('Macro-F1','avg F1 over 6 labels',A.macro_f1,B.macro_f1,x=>x.toFixed(2))+bar('Fraud recall','the gate',A.critical_recall,B.critical_recall,pct,0.85);
+const SN={easy:19,hard:12,hinglish:6,typo:3};
+$('#sliceBars').innerHTML=Object.keys(A.slices).map(k=>bar(k[0].toUpperCase()+k.slice(1),`n=${SN[k]||''}`,A.slices[k],B.slices[k],pct)).join('');
+
+/* per class */
+$('#perClass').innerHTML=`<thead><tr><th>Label</th><th class="n A">A F1</th><th class="n A">A recall</th><th class="n B">B F1</th><th class="n B">B recall</th></tr></thead><tbody>`+
+LAB.map(l=>{const a=A.per_class[l],b=B.per_class[l];return `<tr><td>${l}</td><td class="n">${a.f1.toFixed(2)}</td><td class="n">${pct(a.recall)}</td><td class="n">${b.f1.toFixed(2)}</td><td class="n">${pct(b.recall)}</td></tr>`}).join('')+'</tbody>';
+
+/* paired */
+const P=D.pairs,PK=[['both_right','Both right','#c9bcd6'],['only_a','Only A right','var(--rose)'],['only_b','Only B right','var(--b)'],['both_wrong','Both wrong','#6b5578']];
+$('#pair').innerHTML=PK.map(k=>`<div style="flex:${P[k[0]]||0};background:${k[2]}">${P[k[0]]||''}</div>`).join('');
+$('#pkey').innerHTML=PK.map(k=>`<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${k[2]};margin-right:6px"></span>${k[1]}: ${P[k[0]]||0}</span>`).join('');
+
+/* confusion */
+const short={FAILED_BUT_DEBITED:'Failed',REFUND_STATUS:'Refund',UNAUTHORIZED:'Fraud',CARD_BLOCKED:'Card',LOGIN_ISSUE:'Login',OTHER:'Other'};
+const cmHtml=(name,cls,m,col)=>`<div><h3 class="${cls}">${esc(name)}: confusion matrix</h3><p class="note">Rows = true label, columns = predicted. Diagonal = correct.</p><div class="scroll"><table class="cm"><tr><th></th>${LAB.map(c=>`<th>${short[c]}</th>`).join('')}</tr>`+
+LAB.map(t=>`<tr><th class="r">${short[t]}</th>${LAB.map(c=>{const v=(m[t]||{})[c]||0;const diag=t==c;const bg=v?(diag?col:`color-mix(in srgb,#ff5c7a ${30+v*20}%,var(--bg3))`):'var(--bg2)';return `<td style="background:${bg};color:${v?'#1a0f1f':'var(--line)'}">${v||'·'}</td>`}).join('')}</tr>`).join('')+'</table></div></div>';
+$('#cms').innerHTML=cmHtml(D.a,'A',D.confusion_a,'#d9cfe3')+cmHtml(D.b,'B',D.confusion_b,'#d9cfe3');
+
+/* errors */
+const WHY={6:'No “failed” or “debited” words: rules need exact keywords, NB learned “balance”-type wording.',8:'Paraphrase (“error”, “charged”). Rules miss it.',13:'Never says “refund”. Rules miss it.',14:'“don’t see it in my account” looks like fraud to NB.',15:'Typo “refnd” breaks the regex.',17:'NB: “card” pulls toward CARD_BLOCKED. A fraud miss.',18:'“OTP I never requested”: rules had no pattern for it. A fraud miss for rules.',20:'“Unknown charge”: rules had no pattern. A fraud miss.',22:'Two issues in one message; fraud must win. Rules miss the fraud.',27:'Heavy typos: both fail. Fix with fuzzy matching or an LLM.',33:'“not received” appears in refund training text, so NB guesses refund.',34:'“Account locked”: no login words for rules; NB guesses refund.',35:'NB has almost no OTHER training data, so it guesses other labels.',37:'Same OTHER weakness: false fraud alarm.',38:'Same OTHER weakness.',39:'“nahi ho raha” looked like the Hinglish login example to NB.',40:'Same OTHER weakness: false fraud alarm.'};
+$('#errs').innerHTML=D.disagreements.map(d=>`<div class="er"><div class="t"><small>#${d.id} · ${esc(d.slice)}</small>${esc(d.text)}</div>
+<div class="p"><span>Truth <b>${esc(d.truth)}</b></span><span class="A ${d.a==d.truth?'':'no'}">A: ${esc(d.a)}</span><span class="B ${d.b==d.truth?'':'no'}">B: ${esc(d.b)}</span></div>${WHY[d.id]?`<div class="why">${esc(WHY[d.id])}</div>`:''}</div>`).join('');
+
+/* Q&A */
+const Q=[
+ ['Why not just report accuracy?','Accuracy hides which label is failing. Here the rules model had the <strong>higher</strong> accuracy but caught only 4 of 7 fraud cases. Macro-F1 gives every label equal weight, and per-label recall shows the misses that matter.'],
+ ['Precision vs recall: which matters here?','Depends on the cost of each mistake. For fraud, a miss (low recall) means stolen money goes unnoticed, while a false alarm (low precision) just costs an analyst a look. So fraud <strong>recall</strong> is the gate, and precision is watched second.'],
+ ['How did you build the test set?','Hand-labelled, balanced across the 6 labels, with slices for hard, Hinglish and typo cases. In production: sample a few hundred <strong>real</strong> complaints, have two people label each, resolve disagreements, and measure their agreement (if humans agree only 85% of the time, no model will reach 99%).'],
+ ['Isn’t 40 examples too few?','Yes, for a final decision. It’s enough to build and debug the pipeline in a demo. Each example is worth 2.5% accuracy, so a 1–2 example gap is noise. I’d grow to a few hundred and add a confidence interval (bootstrap) before trusting small differences.'],
+ ['Why a paired comparison?','Both models saw the same examples, so comparing example by example removes noise from the data. “Only A right 8, only B right 7” tells you they’re roughly equal overall but <strong>make different mistakes</strong>, which is more useful than two accuracy numbers.'],
+ ['What does the confusion matrix tell you?','Which labels get mixed up. Rules dump misses into OTHER (missing keywords); naive Bayes sends OTHER questions to fraud and login (too little OTHER training data). Each pattern points to a different fix.'],
+ ['How do you compare two LLMs fairly?','Same prompt, same test set, temperature 0, only the model ID changes. Track invalid outputs, latency p50/p95 and tokens × price. Then the same gate → quality → cost decision.'],
+ ['What if the LLM returns something that isn’t a label?','Count it as INVALID and report the rate. Don’t silently map it to the closest label, or you hide a real production failure. Fixes: stricter prompt, structured output / tool-use with an enum, or a retry.'],
+ ['How do you decide which model ships?','Three steps in order: (1) safety gate: critical recall and zero invalid outputs; (2) quality: macro-F1; (3) if quality ties within a margin, the faster and cheaper one. Write the rule down <strong>before</strong> looking at results so you can’t bend it.'],
+ ['What would you fix next?','For naive Bayes: more OTHER training examples (its weakest label, F1 0.25). For rules: fuzzy matching for typos and fraud phrases like “never requested”. Or move to an LLM, which handles paraphrases and Hinglish, and re-run this exact eval.'],
+ ['How does this eval live on after the demo?','It becomes a <strong>regression test</strong>: run it on every prompt or model change, fail the build if fraud recall drops below the gate. Add every production mistake to the golden set so it can’t come back.'],
+ ['Can you use an LLM to grade?','For classification you don’t need to: there is one right label, so exact match is the grader. LLM-as-judge is for open-ended outputs (summaries, replies), and then you validate the judge against human labels first.'],
+ ['How would this connect to the complaint agent?','This classifier is the UNDERSTAND step. Its fraud recall feeds rule R0: if the classifier misses fraud, the agent might auto-reverse a payment the customer never made. That’s why the gate exists.'],
+ ['What about data leakage?','The test set is never used for training, prompt examples or tuning. If you tune the prompt by staring at test errors, you’re overfitting to the test set; keep a separate dev set for that.'],
+];
+$('#qlist').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><div class="ans"><p>${q[1]}</p></div></details>`).join('');
+
+/* demo script */
+const T=[['0–1 min','State the task: 6 labels, which mistake is most costly (fraud miss), and the ship rule'],['1–2 min','Show the golden set and its slices (easy / hard / Hinglish / typo)'],['2–3 min','Show the shared predict() interface and run: python eval.py'],['3–4 min','Walk the table: accuracy says A, fraud recall says B. Point at the gate'],['4–5 min','Read 3 errors aloud (#18, #20, #35), state the decision and the next fix']];
+$('#time').innerHTML=T.map(t=>`<div class="trow"><b>${t[0]}</b><div>${t[1]}</div></div>`).join('');
+$('#copyc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#closing').textContent);$('#copyc').textContent='Copied'}catch{$('#copyc').textContent='Select the text to copy'}});
+}
+</script>
+</body>
+</html>
