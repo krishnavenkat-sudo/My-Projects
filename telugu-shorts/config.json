@@ -1,0 +1,10 @@
+{
+  "channel": "Deep Feels (@Deepfeels999)",
+  "autopilot": {"pick_idea": true, "spend_on_clips": true},
+  "voice": {"engine": "sarvam", "speaker": "shubh", "model": "bulbul:v3", "pace": 0.95, "temperature": 0.7, "gap": 0.18, "edge_voice": "te-IN-MohanNeural"},
+  "footage": {"engine": "manual", "model": "veo-3.1-lite-generate-preview", "resolution": "720p", "usd_per_second": 0.05, "max_usd_per_video": 2.5},
+  "edit": {"font": "Ramabhadra", "caption_size": 165, "caption_from_bottom": 520, "push": 0.07, "music": 0.5, "clip_sound": 0.18, "hit": 0.55, "tail": 0.6},
+  "gate": {"min_seconds": 15, "max_seconds": 32, "max_shot": 4.0, "first_cut": 3.2, "max_gap": 0.7, "hook_max_aksharas": 22, "caption_max_aksharas": 16,
+    "banned": ["ఈ వీడియోలో", "లైక్ చేయండి", "సబ్‌?స్క్రైబ్", "మిత్రులారా", "నేటి యువత", "in this video"]},
+  "research": {"days": 90, "min_views": 20000, "searches": ["telugu motivation shorts", "తెలుగు మోటివేషన్", "telugu moral story shorts", "telugu life lesson shorts"]}
+}

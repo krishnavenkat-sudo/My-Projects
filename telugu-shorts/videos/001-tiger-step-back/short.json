@@ -1,0 +1,40 @@
+{
+  "title": "పులి వెనకడుగు వేసింది… ఎందుకో తెలుసా బ్రో? 🐅",
+  "format": "animal-fable",
+  "lead": "tiger",
+  "moral": "A setback is the run-up you need for a big jump",
+  "character": "The tiger is the same in every shot: a large adult male Bengal tiger, deep orange coat, a small notch in his left ear, calm amber eyes.",
+  "look": "Photorealistic cinematic wildlife film, golden sunrise backlight, mist and floating dust, shallow depth of field, slow steady camera, natural ambient sound only, no music, no speech.",
+  "music": "default.mp3",
+  "lines": [
+    {"id": "l01", "say": "అందరూ అనుకున్నారు… | పులి *భయపడిందని*.", "pause": 0.2},
+    {"id": "l02", "say": "ముందు *లోతైన* లోయ. | వెనక *నవ్వుతున్న* నక్కలు."},
+    {"id": "l03", "say": "పులి ఒక్క మాట | *అనలేదు*.", "pause": 0.35},
+    {"id": "l04", "say": "ఒక అడుగు *వెనక్కి* వేసింది. | ఇంకో అడుగు… | ఇంకా *వెనక్కి*."},
+    {"id": "l05", "say": "నక్కలు ఇంకా | *గట్టిగా* నవ్వాయి.", "pause": 0.4},
+    {"id": "l06", "say": "అప్పుడే పులి | *పరిగెత్తింది*!", "hit": true},
+    {"id": "l07", "say": "ఒక్క దూకు… | *లోయ దాటేసింది*.", "hit": true, "pause": 0.5},
+    {"id": "l08", "say": "ఎగ్జామ్ పోయిందా? | జాబ్ రాలేదా బ్రో?"},
+    {"id": "l09", "say": "పెద్ద దూకు కావాలంటే… | *వెనకడుగు వెయ్యాల్సిందే*!", "hit": true, "big": true}
+  ],
+  "clips": [
+    {"id": "c01", "seconds": 8, "rights": "generated", "prompt": "0-5s: low wide shot, a tiger stands at the crumbling edge of a very deep misty gorge, takes one look down, pebbles fall into the mist. 5-8s: cut to behind the tiger, three golden jackals sit on a high rock in the background, mouths open as if laughing at him."},
+    {"id": "c02", "seconds": 8, "rights": "generated", "prompt": "0-4s: tight close-up of the tiger's face, completely calm, he slowly blinks, breath visible in cold air. 4-8s: cut to ground-level close-up of his huge front paws stepping slowly backwards in the dust, away from the edge."},
+    {"id": "c03", "seconds": 8, "rights": "generated", "prompt": "0-4s: medium shot of three golden jackals on a rock, heads thrown back, yapping like laughter. 4-8s: cut to low tracking side shot, the tiger explodes into a full sprint towards the gorge edge, dust bursting behind him."},
+    {"id": "c04", "seconds": 8, "rights": "generated", "prompt": "0-5s: slow motion side view, the tiger leaps across the wide misty gorge, fully stretched in mid-air, the sun behind him. 5-8s: cut to him landing powerfully and safely on the far cliff, dust cloud, claws gripping the rock."},
+    {"id": "c05", "seconds": 8, "rights": "generated", "prompt": "0-4s: the jackals on the first cliff, small and silent, staring across the gorge. 4-8s: cut to the tiger standing tall on the far cliff at sunrise, he slowly turns his head and looks straight into the camera."}
+  ],
+  "shots": [
+    {"at": "l01", "clip": "c01", "in": 0.2, "motion": "in", "shows": "Tiger at the edge of a deep gorge"},
+    {"at": "l02", "clip": "c01", "in": 3.2, "motion": "in", "zoom": 1.35, "y": 0.85, "shows": "Closer: pebbles fall into the deep gorge"},
+    {"at": "l02+0.5", "clip": "c01", "in": 5.2, "motion": "in", "shows": "Jackals laughing on a rock behind him"},
+    {"at": "l03", "clip": "c02", "in": 0.3, "motion": "in", "shows": "Calm face, slow blink"},
+    {"at": "l04", "clip": "c02", "in": 4.2, "motion": "out", "shows": "Paws step backwards in the dust"},
+    {"at": "l04+0.6", "clip": "c02", "in": 6.4, "motion": "in", "zoom": 1.3, "y": 0.8, "shows": "Closer: one more step back"},
+    {"at": "l05", "clip": "c03", "in": 0.3, "motion": "in", "shows": "Jackals laugh harder"},
+    {"at": "l06", "clip": "c03", "in": 4.2, "motion": "none", "shows": "Tiger sprints at the edge"},
+    {"at": "l07", "clip": "c04", "in": 0.6, "motion": "in", "shows": "Slow-motion leap over the gorge"},
+    {"at": "l08", "clip": "c05", "in": 0.3, "motion": "in", "shows": "Jackals small and silent"},
+    {"at": "l09", "clip": "c05", "in": 4.3, "motion": "in", "shows": "Tiger looks into the camera at sunrise"}
+  ]
+}
