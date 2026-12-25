@@ -1,83 +1,93 @@
-# ChargeLedger: payment retries that never double-charge
+# Rewards Economics Simulator: is the rewards program earning its cost?
 
-> Payment APIs time out. Sometimes the card was already charged when the timeout hits. Retry naively and you charge the driver twice; don't retry and you lose the revenue. ChargeLedger shows the safe pattern: idempotency keys, smart retries and end-of-day reconciliation, side by side with the naive one on the same day of traffic.
+> "What's the north star metric for a credit card rewards program?" Most answers name an activity metric (points redeemed, engaged members). This simulator tests that answer: it models 10,000 cardholders under four program designs, then checks which candidate metric actually moves with value across 40 random designs. The popular answers fail.
 
-![ChargeLedger report](docs/report.png)
+![Rewards Economics Simulator](docs/report.png)
 
 ## The problem
 
-When an EV driver unplugs, the network captures the payment. In the real world the gateway call fails in five ways, and each needs different handling:
+Rewards are one of the biggest costs in a card P&L, and one of the easiest to get wrong:
 
-| What happened | Example | Right move |
-|---|---|---|
-| Timeout **after** the charge went through | Response lost on the way back | Retry with the **same idempotency key**; the gateway replays the original result |
-| Timeout before processing | Request lost | Retry with the same key, with backoff |
-| Gateway unavailable | HTTP 503 | Retry with exponential backoff and jitter |
-| Soft decline | Insufficient funds | **Don't hammer it.** Park it and retry next day (dunning) |
-| Hard decline | Card closed or stolen | Never retry; ask the driver for another card |
-
-The first row is what makes payments hard. From the client's side, a timeout after commit looks exactly like a timeout before commit.
+- **Richer rewards always grow spend.** That's the headline everyone celebrates, even when the extra spend costs more than it earns.
+- **Much of the cost is dead weight.** Paying bonuses to customers who would have spent anyway buys nothing.
+- **Breakage hides the real cost.** Unredeemed points look like savings, until an engagement push raises the redemption rate and the bill.
+- **The wrong north star rewards the wrong behaviour.** Optimise "points redeemed" and the team will happily give money away.
 
 ## Why it matters
 
-- **Double charges** are the fastest way to lose a customer's trust, and each becomes a support ticket, a refund and sometimes a chargeback.
-- **Unpaid sessions** are pure revenue leakage. The electricity is gone either way.
-- **Hammering declined cards** gets you flagged: card networks charge fees for excessive retries on declined transactions.
-
-I've owned payment integrations for a US EV charging network and production reliability for a ~40M card platform. This is the class of bug that never shows up in a demo and always shows up in month-end reconciliation.
+I've worked on rewards and promotions at a ~40M card issuer and on offer economics at an EV charging network. Every rewards conversation ends at the same question from finance: *what did we get for the money?* This project makes that answerable before launch.
 
 ## How it works
 
-1. **A deliberately flaky gateway** (`gateway.py`) charges real (simulated) money and fails in all five ways above, from a fixed random seed. Amounts are integer paise, never floats.
-2. **Two clients** charge the same 4,000 sessions:
-   - *Naive*: retry on any error, no idempotency key.
-   - *Safe*: one idempotency key per session (`session-S01234`), retry only retryable errors with exponential backoff and jitter, park soft declines for a next-day dunning run with a new key, never retry hard declines.
-3. **Resolve, don't guess.** When the safe client gives up with an unknown outcome, it looks the key up at the gateway before marking anything failed.
-4. **End-of-day reconciliation** (`reconcile.py`) compares our ledger with the gateway's settlement file and classifies every break: double charged (refund it), charged but marked failed (fix the ledger) and unpaid (re-attempt or collect).
+1. **Four customer segments**, each with its own spend, revolving balance, churn and *sensitivity to rewards*:
 
-## Sample output
+   | Segment | Share | Behaviour |
+   |---|---|---|
+   | Transactors | 35% | High spend, pay in full, moderately reward-sensitive |
+   | Revolvers | 30% | Carry balances (interest income), barely move for rewards |
+   | Dormant | 20% | Low spend, high churn |
+   | Points hunters | 15% | Very reward-sensitive, move spend between cards |
+
+2. **Per-customer annual model:** spend response to the reward rate (with diminishing returns), accelerators pulling category spend onto the card, milestone "stretch" behaviour, redemption probability rising with balance size (so small balances lapse as breakage), and retention better for engaged members.
+3. **P&L per design:** interchange + net interest + fees − rewards actually redeemed, plus a year-2 value from customers retained.
+4. **North star test:** 40 random program designs are simulated, and six candidate metrics are correlated with 2-year value.
+
+## Results
 
 ```text
-$ python -m chargeledger
-One day at a charging network: 4,000 sessions, ₹3,244,797 to collect.
-Same drivers, same cards, same flaky gateway. Two ways to charge them:
+$ python -m rewards
+  Program                                      Reward %       Spend  Rewards cost     Profit   vs today  2-yr value
+  A. Today: 2 pts / ₹150 flat                    0.33%   ₹232.54 Cr     ₹0.43 Cr    ₹8.33 Cr     +0.0%    ₹15.67 Cr
+  B. Richer flat: 4 pts / ₹150                   0.67%   ₹278.45 Cr     ₹1.39 Cr    ₹7.99 Cr     -4.1%    ₹15.14 Cr
+  C. 4x on dining & groceries, 1.5x elsewhere    0.57%   ₹286.03 Cr     ₹1.12 Cr    ₹8.39 Cr     +0.7%    ₹15.87 Cr
+  D. Milestone: 10,000 bonus pts at ₹2.5L        0.33%   ₹233.91 Cr     ₹1.49 Cr    ₹7.18 Cr    -13.8%    ₹13.56 Cr
 
-                                               Naive retry      Idempotent retry
-  Gateway calls                                      4,964                 4,687
-  Sessions matched in reconciliation                 3,659                 3,895
-  Drivers charged twice (or more)                      151                     0
-  Refunds owed for double charges                 ₹133,157                    ₹0
-  Charged, but our system says failed                    1                     0
-  Unpaid sessions (revenue leakage)        189  (₹152,946)        105  (₹82,400)
-  Same-day retries on declined cards                   367                     0
-  Recovered by next-day dunning                          0                    79
+   B: spend +20%, but rewards cost x3.3: a growth headline that loses money.
+   C: spend +23% at lower cost than B, because rewards are aimed at spend customers can move onto the card. Best profit.
+   D: spend +0.6% only. Most bonuses go to people who'd cross ₹2.5L anyway (dead-weight cost).
+
+  By segment, design C vs today (profit)
+   Transactors          -4.8 L
+   Revolvers           -16.8 L
+   Dormant              -0.1 L
+   Points hunters      +27.3 L
+
+NORTH STAR TEST: which metric moves with 2-year value across 40 random program designs?
+   Net margin per engaged member        correlation +0.76
+   Spend per ₹1 of rewards cost         correlation +0.74
+   Total card spend                     correlation -0.25
+   Engaged members (earn + redeem)      correlation -0.48
+   Redemption rate                      correlation -0.65
+   Points issued                        correlation -0.89
 ```
 
-The safe flow makes **fewer** gateway calls, charges nobody twice, and collects more, because next-day dunning recovers soft declines that same-day hammering never would.
+**The north star: net margin per engaged member.** It combines the customer outcome (engaged members) with the economics (margin), so it can't be gamed by giving rewards away. Engaged members stays on the dashboard as an *input* metric, and rewards cost as % of spend as a *guardrail*.
+
+The segment view shows the next move: design C makes its money from points hunters and loses it on revolvers, who earn richer rewards without changing behaviour. That argues for a revolver-specific design, such as interest-linked benefits, rather than one program for everyone.
 
 ## Run it
 
 Python 3.10+, nothing to install.
 
 ```bash
-python -m chargeledger                      # side-by-side comparison + docs/report.html
-python -m unittest discover -s tests -t .   # includes a gateway that loses EVERY response
+python -m rewards                           # four designs, segment view, north star test, docs/report.html
+python -m unittest discover -s tests -t .
 ```
 
-The key test: a gateway that charges the card and then loses every single response. With the idempotency key, the card is charged exactly once across all retries. Without it, every retry is another charge.
+All customers, rates and elasticities are synthetic and illustrative. The structure of the answer, not the exact numbers, is the point.
 
 ## Product decisions worth talking about
 
-- **Idempotency is a product requirement, not an engineering detail.** "A driver is never charged twice for one session" belongs in the PRD with an owner and a metric.
-- **The key's scope is a design decision.** One key per session for the original attempt, a *new* key for the next-day dunning attempt, because that is a genuinely new payment intent.
-- **Reconciliation is the safety net, not the plan.** It catches what slips through, but if it finds double charges every day, the retry design is broken.
-- **Retry policy is also a cost and compliance policy.** Backoff protects the gateway during an outage; not retrying declines protects you from network fees.
+- **A north star has to move with value.** Test candidates against outcomes before adopting one. "Engaged members" sounds right and fails the test here.
+- **Target the behaviour you can change.** Accelerators on categories customers can move onto your card beat paying everyone more.
+- **Watch for dead weight.** A milestone set above where many customers already are pays for nothing. Set thresholds just above each segment's natural spend.
+- **Breakage isn't a strategy.** If profit depends on customers forgetting their points, an engagement campaign will turn that into a loss.
 
 ## What I'd build next
 
-- Pre-authorisation at plug-in with capture at unplug, the common EV charging pattern, including partial captures and releasing unused holds.
-- Webhook handling with deduplication by event ID and out-of-order delivery.
-- A reconciliation dashboard for finance: breaks by type, ageing and auto-resolution rate.
+- Per-segment program design: a different earn structure for revolvers, hunters and dormant customers.
+- Uplift modelling from a real A/B test of a rewards change, replacing assumed elasticities.
+- A redemption-catalogue optimiser: same customer-perceived value at lower cost per point.
 
 ---
 
