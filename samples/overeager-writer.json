@@ -1,0 +1,20 @@
+{
+  "_note": "Simulated output of an over-eager AI writer, used offline to show the grounding gate. Some of these are fine; some invent facts.",
+  "mulenet.md": [
+    {"pattern": "stat", "hook": "Banks lose ₹50,000 crore a year to mule accounts and nobody is talking about it."},
+    {"pattern": "question", "hook": "What if you had one hour to stop ₹22,495 crore of fraud?"},
+    {"pattern": "story", "hook": "RBI called it the biggest fraud wave in history. I built a fix in a weekend."}
+  ],
+  "eval-harness.md": [
+    {"pattern": "stat", "hook": "90% of AI chatbots fail in production. Mine almost did too."},
+    {"pattern": "setup + twist", "hook": "My friendlier bot looked great in demos. It broke 8 answers."}
+  ],
+  "upi-root-cause.md": [
+    {"pattern": "contrarian", "hook": "Everyone blamed the bank. It was a 7.4.0 app update."},
+    {"pattern": "stat", "hook": "This one trick fixed UPI failures 10x faster than any dashboard."}
+  ],
+  "delivery-to-product.md": [
+    {"pattern": "question", "hook": "Is it done, or did it matter? 16 years taught me the difference."},
+    {"pattern": "story", "hook": "Google rejected me twice before I became a PM."}
+  ]
+}
