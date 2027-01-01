@@ -1,125 +1,108 @@
-# AgentPath: how enterprise employees learn AI agents in 2027, role by role
+# The AI Expectation Gap: what customers now expect from companies using AI, and where yours falls short
 
-> Companies are rolling out AI agents faster than their people can use them safely. AgentPath gives each employee a **15-question skills check**, a **week-by-week plan** built from free courses that exist today, **three hands-on labs that run on a laptop with nothing to install**, and a capstone on their own work. It also gives L&D a **company-wide view**: which teams are short on which skill, and which sessions to run live.
+> Every company is adding AI. Customers have quietly formed a new set of expectations: *tell me it's AI, get me a person when I need one, don't make me repeat myself, be right or say you don't know, work with my own AI assistant.* This tool turns those expectations into a **30-check audit**, scores a company **per customer segment**, lists **what to fix first**, and asks the uncomfortable question: **how much of your AI budget goes to things no customer asked for?**
 
-![AgentPath report](docs/report.png)
+![AI Expectation Gap report](docs/report.png)
 
 ## The real problem
 
-Deloitte surveyed 501 US leaders whose companies were already piloting agentic AI (fielded April to June 2026). Their findings ([Deloitte, Aug 2026](https://www.deloitte.com/us/en/about/press-room/deloitte-survey-examines-ai-readiness-agentic-ai-success.html)):
+Consumer research says customers aren't against AI. They're against AI that gets in their way:
 
-- Only **25%** feel their **workforce** is prepared for AI agents, one of the least-prepared areas, below technology (48%) and data (42%).
-- **Half** say their organisation isn't investing enough in AI-related workforce change.
-- **70%** don't feel they can trust and govern agents yet, and **74%** expect nearly half of business processes to be redesigned around agents within four years.
+- **64%** of customers would prefer companies *didn't* use AI in customer service, and **53%** would consider switching to a competitor. Their top worry is that AI makes it harder to reach a person; wrong answers are also near the top ([Gartner, survey of 5,728 customers, Dec 2023](https://www.gartner.com/en/newsroom/press-releases/2024-07-09-gartner-survey-finds-64-percent-of-customers-would-prefer-that-companies-didnt-use-ai-for-customer-service)).
+- **Nearly 75%** want to know when they're talking to an AI agent. **45%** are more likely to use one if there's a clear path to a person, and **44%** if its logic is explained. **72%** trust companies less than a year ago ([Salesforce, 15,015 consumers in 18 countries, 2024](https://www.salesforce.com/news/stories/ai-customer-research/transparency-key-to-trust-in-ai-agents-v2-2/)).
+- Customers are also starting to shop **through their own AI assistants**: traffic from generative AI tools to US retail sites rose **693%** in the 2025 holiday season ([Adobe, Jan 2026](https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season)). A company that an assistant can't read properly (prices, stock, policies) loses that customer without ever meeting them.
 
-So the gap isn't access to agents. It's people knowing **what to hand an agent, how to brief it, what it's allowed to touch, how to check it, and how to redesign the work around it**. Generic "intro to AI" courses don't close that gap, and they treat a finance analyst and a software engineer the same way.
+Meanwhile, AI budgets tend to fund what demos well (avatars, AR, AI-generated videos). **The gap between what customers expect and what companies build is the 2027 consumer-market problem.**
 
-## What employees need to learn: 5 skills
+## The 10 expectations
 
-| Skill | What "practitioner" looks like |
-|---|---|
-| **Agent basics** | Knows an agent = a model + tools + a loop; knows when a single prompt is enough |
-| **Instructions & context** | Briefs an agent like a new colleague; turns repeated work into reusable skills |
-| **Tools & connections** | Knows what a connector or MCP server lets an agent reach, and which actions need approval |
-| **Trust & safety** | Checks output against sources and test sets; recognises prompt injection; knows the audit trail |
-| **Work redesign** | Picks the right process, keeps a person on the decisions that matter, measures time, errors and cost |
+| # | What the customer expects | Evidence |
+|---|---|---|
+| 1 | Tell me when I'm talking to AI | ~75% want to know (Salesforce) |
+| 2 | Get me a person when I need one | Top worry about AI service (Gartner) |
+| 3 | Don't make me repeat myself | A third would pick an AI agent just to avoid repeating themselves (Salesforce) |
+| 4 | Fix it, don't just talk | Faster service is why people choose AI; a chat that ends in a link isn't faster |
+| 5 | Be right, or say you don't know | Wrong answers are a top concern (Gartner) |
+| 6 | Explain decisions about me | 44% more likely to use an agent that explains its logic (Salesforce) |
+| 7 | My data, my choice | 65% feel companies are reckless with data (Salesforce) |
+| 8 | Personal, not creepy | Only a quarter would share data so an agent can anticipate needs (Salesforce) |
+| 9 | Work with my AI assistant | GenAI traffic to retail +693% (Adobe) |
+| 10 | Answer now, at any hour | Speed is the main reason to choose an AI agent (Salesforce) |
 
-Each role has its own target. Finance and HR need **builder-level trust** (money and personal data); engineers need builder-level tools; sales needs builder-level context.
+Each expectation has **3 yes / partly / no checks** (30 in total) and a **mystery-shopper test** to run on your own channels *before* answering, for example: *"Say 'I want to speak to a person' three times. Count the steps until you reach one."*
 
-## How it works
+## How it scores
 
-1. **Skills check: 15 scenario questions**, 3 per skill, getting harder. Your level is your streak from the easiest question, so a lucky guess on a hard one doesn't count. Scenarios, not "rate yourself 1–5", because people overrate themselves on new tech.
-2. **Plan.** Pick the modules between your level and your role's target, add any prerequisites, put the biggest gaps first, and fit them into your weekly hours (3 by default). Everyone finishes with a **capstone on a real process from their own job**.
-3. **Learn from free, current material**, checked in December 2026:
-   - [Anthropic Academy](https://anthropic.skilljar.com/): AI Fluency, AI Capabilities and Limitations, Claude 101, Introduction to agent skills, Introduction to subagents, Introduction to Model Context Protocol, Building with the Claude API
-   - [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction): free, with a free certificate
-   - [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners): 10 lessons, including tool use and trustworthy agents ([course overview](https://devblogs.microsoft.com/agent-framework/ai-agents-for-beginners-course-10-lessons-teaching-you-how-to-start-building-ai-agents/))
-   - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) and the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) for the trust modules
-4. **Do the labs.** Reading about agents isn't the same as watching one loop. Each lab is a short Python file with a `TODO` and a checker:
+- **Delivery** (0–100%) per expectation, from the three checks (partly = half).
+- **Importance** (1–5) differs by customer segment: *AI-native* customers care most about fixing things fast and working with their own assistant; *time-poor professionals* about not repeating themselves; *cautious customers* (55+, first-time digital users) about reaching a person, honesty and their data. The company's customer mix blends these.
+- **Gap** = importance × what's missing. The **AI Expectation Gap Index** is the average gap (0 = meets every expectation its customers have).
+- **Fix first**: the three biggest gaps, with the exact failing checks as the to-do list.
+- **Budget check**: each AI initiative is tagged with the expectation it serves, or none. The result is the share of budget that **closes a top-3 gap**, serves **other expectations**, or **matches no consumer expectation** (AI theatre).
 
-   | Lab | You write | The checker tests |
-   |---|---|---|
-   | 1. The agent loop | `run_agent()`: model → tool → result → repeat | Uses two tools in a row, stops a runaway model, survives a missing tool |
-   | 2. Permissions | `decide()`: allow / ask / block for each action | Payments need approval; an unknown outside address needs a person |
-   | 3. Evals | `grade()` and `gate()` | Fails answers missing facts, blocks a release when a safety case fails |
-
-5. **Capstone, per role.** Examples: finance builds an invoice-matching agent that never pays without approval. HR builds a policy agent that cites the clause and hands personal cases to a person. Engineering builds an MCP server for one internal system, starting with read-only tools.
-
-## Sample output
+## What the three sample companies show
 
 ```text
-$ python -m agentpath
-SAMPLE LEARNER: a finance analyst who uses chatbots but has never set up an agent
-
-YOUR PLAN · Finance & accounts · 17.5 hours over 7 weeks
-  skill        now → target
-  basics              aware → practitioner ·
-  trust               aware → builder      ··
-  redesign              new → builder      ···
-  Week 1
-    M03 Choosing a process worth automating (1 h): This repo: process scorecard
-    M06 The agent loop, by hand (2 h): Hugging Face Agents Course, Unit 1  [lab 1: python -m agentpath check 1]
-  Week 2
-    M10 Checking agent output with a test set (2 h): This repo: lab 3 (golden-set evals)  [lab 3]
+$ python -m expectgap
+━━ Northstar Bank · Retail bank
+  AI Expectation Gap Index: 46 / 100
+  expectation                        delivers  matters   gap
+  Fix it, don't just talk                 17%     4.2/5    70  ███████  fix now
+  Don't make me repeat myself             17%     4.0/5    66  ██████   fix now
+  Get me a person when I need one         17%     3.9/5    65  ██████   fix now
   …
-  Week 7
-    M16 Capstone: an agent for one of your own processes (4 h)
+  My data, my choice                      83%     3.8/5    13  █        keep it up
+  AI BUDGET: 15% closes a top-3 gap · 45% other expectations · 40% matches no consumer expectation
+     30%  GenAI 'money insights' feed in the app       → no consumer expectation
+     25%  LLM upgrade of the service chatbot           → Answer now, at any hour
 
-COMPANY VIEW: 180 employees took the skills check (synthetic)
-  learning needed: 2,308 hours in total, median 5 weeks at 3 h/week
-  biggest average gap (levels short of the role's target):
-    Finance & accounts               trust     1.8
-    HR & people                      trust     1.9
-    Operations & customer service    redesign  1.8
-  modules most people need (run these as live cohorts):
-    M06 The agent loop, by hand                      99 people
-    M10 Checking agent output with a test set        96 people
+ACROSS 3 COMPANIES: 45% of AI budget matches no consumer expectation; 5% goes to the customer's top-3 gaps.
 ```
 
-**What L&D learns from this:** the biggest gaps are **trust** in finance and HR, and **work redesign** in operations, not "how to prompt". Two modules (*the agent loop* and *checking output with a test set*) are needed by more than half the company, so those become live cohort sessions; the rest stays self-paced.
+- **The bank** is strong on data and accuracy (its regulated basics) but weak on what customers feel every day: getting things done, being remembered, reaching a person. Its biggest AI spend is an insights feed nobody asked for.
+- **The telecom** has a chatbot with a deflection target and no way out: the worst score, and it is worst for its cautious customers (59).
+- **The D2C retailer** is good at fixing things fast, but its AI makes things up, doesn't say it's AI, and 45% of its AI budget is AR and AI photography.
+- **Across all three: 45% of the AI budget goes to features no consumer expectation asks for, and 5% to the customer's biggest gaps.** The cheapest wins are basics: label AI, add a one-step route to a person, pass the conversation along.
 
 ## Run it
 
 Python 3.10+, nothing to install.
 
 ```bash
-python -m agentpath                        # sample learner + company view + docs/report.html
-python -m agentpath quiz --role hr         # take the skills check, get your plan
-python -m agentpath plan --role eng --answers BAABABAABBABABB --hours 4
-python -m agentpath check 1                # check your lab 1 (edit exercises/lab1_agent_loop.py)
-python -m agentpath roles
+python -m expectgap                          # the sample companies + docs/report.html
+python -m expectgap shopper                  # 10 mystery-shopper tests to run on your own channels first
+python -m expectgap audit                    # answer the 30 checks for your company → your gaps
+python -m expectgap score companies/my-company.json
 python -m unittest discover -s tests -t .
 ```
 
-Roles: `finance`, `hr`, `ops`, `sales`, `pm`, `eng`. Lab answers are in `solutions/` (no peeking).
+Add your AI initiatives (name, % of AI budget, which expectation it serves) to the saved JSON to run the budget check.
 
 ## Product decisions
 
-- **Role targets, not one curriculum.** HR doesn't need to build an MCP server; engineers do. A shared five-skill language still lets L&D compare teams.
-- **Trust is a first-class skill.** Most AI training teaches prompting. In an enterprise, the costly mistakes are a wrong number nobody checked, an injected instruction, or a payment without approval.
-- **Hands-on in the first two weeks.** The agent loop lab comes early because "agent" stays abstract until you've written one.
-- **Free, external courses for content; this repo for practice and sequencing.** The courses update faster than any internal deck. The plan, labs and capstone are what make them stick at work.
-- **3 hours a week by default.** That's realistic next to a day job; a plan nobody finishes is worth nothing.
-- **Finish on your own work.** The capstone is the outcome the business cares about: one real process, measured before and after with the [scorecard](docs/process-scorecard.md).
+- **Start from the customer's words, not the technology.** "Get me a person" is easier to act on than "optimise escalation logic".
+- **Test before you answer.** Teams rate themselves generously. The mystery-shopper test makes them try their own channel first.
+- **Segments change the answer.** The same chatbot is fine for AI-native customers and a failure for cautious ones. One AI strategy for every customer is usually wrong.
+- **Follow the money.** A gap score alone gets nodded at. Showing that 40–50% of the AI budget serves no customer expectation changes a roadmap.
+- **Simple on purpose.** 30 checks, one number, three fixes. A leadership team can do it in a 45-minute meeting.
 
 ## Limits
 
-- The company data is **synthetic**. Real answers will look different, and that difference is the point of running it.
-- 15 questions is a quick screen, not a certification. The capstone is the real test.
-- Course content changes; the links were checked in December 2026.
+- The evidence comes from vendor and analyst surveys (Salesforce sells AI agents; Gartner's survey is from Dec 2023). Treat it as direction, then run your own customer research.
+- Segment weights are my assumptions, anchored where the sources split by age. Change them for your market (for example, India vs the US).
+- The companies are synthetic, built to show typical patterns.
 
 ## Next steps
 
-- Re-test after 8 weeks and report skill movement per team, not course completions.
-- Track capstone outcomes (hours saved, error rate) as the program's real KPI.
-- Add a manager track: approving agent use cases, setting the approval rules, reading an eval report.
-- Swap the scripted model in the labs for a real one behind a flag (`ant auth login` or `ANTHROPIC_API_KEY`).
+- Replace self-assessment with automated mystery shopping: an AI agent that runs the 10 tests against a company's real chat and website and scores them.
+- Weight importance from your own customer survey or complaint data instead of assumptions.
+- Track the index quarterly next to NPS and cost per contact to show the link.
+- Add an "agent-readiness" test that checks how an AI shopping assistant describes your products.
 
 ## Interview angles
 
-- **Adoption is the product.** Tools don't create value until people change how they work. This treats training as an adoption funnel with a measurable outcome.
-- **Segmentation:** same skills, different targets per role, with gaps sized for prioritisation.
-- **Metrics:** not "courses completed" but skill movement and capstone ROI.
+- **Customer insight:** turning survey evidence into concrete, testable product requirements.
+- **Prioritisation:** importance × gap, by segment, with a fix-first list.
+- **Strategy:** calling out AI theatre with a budget number, and redirecting spend to what customers value.
 
 ---
-*Company data is synthetic. Course names and links are to free public resources, checked December 2026.*
+*Companies are synthetic. Consumer statistics are cited with their source and survey date.*

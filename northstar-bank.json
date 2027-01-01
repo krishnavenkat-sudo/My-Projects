@@ -1,0 +1,48 @@
+{
+  "name": "Northstar Bank",
+  "industry": "Retail bank",
+  "mix": {
+    "cautious": 40,
+    "busy": 35,
+    "ai_native": 25
+  },
+  "answers": {
+    "tell_me": "pnn",
+    "human": "nnp",
+    "remember": "nnp",
+    "fix_it": "pnn",
+    "be_right": "pyp",
+    "explain": "pnp",
+    "my_data": "ypy",
+    "not_creepy": "ppy",
+    "my_agent": "nnn",
+    "instant": "ypp"
+  },
+  "initiatives": [
+    {
+      "name": "GenAI 'money insights' feed in the app",
+      "budget_pct": 30,
+      "serves": null
+    },
+    {
+      "name": "LLM upgrade of the service chatbot",
+      "budget_pct": 25,
+      "serves": "instant"
+    },
+    {
+      "name": "Voice bot for card-fraud calls",
+      "budget_pct": 20,
+      "serves": "be_right"
+    },
+    {
+      "name": "Copilot for relationship managers",
+      "budget_pct": 15,
+      "serves": "remember"
+    },
+    {
+      "name": "AI-generated marketing videos",
+      "budget_pct": 10,
+      "serves": null
+    }
+  ]
+}

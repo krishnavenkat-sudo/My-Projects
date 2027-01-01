@@ -1,0 +1,48 @@
+{
+  "name": "Kaya Home",
+  "industry": "Direct-to-consumer home goods",
+  "mix": {
+    "ai_native": 50,
+    "busy": 35,
+    "cautious": 15
+  },
+  "answers": {
+    "tell_me": "nnp",
+    "human": "pyn",
+    "remember": "ppy",
+    "fix_it": "ypy",
+    "be_right": "pnn",
+    "explain": "npp",
+    "my_data": "nny",
+    "not_creepy": "ppn",
+    "my_agent": "pny",
+    "instant": "yyp"
+  },
+  "initiatives": [
+    {
+      "name": "AR room designer",
+      "budget_pct": 30,
+      "serves": null
+    },
+    {
+      "name": "AI stylist chat",
+      "budget_pct": 25,
+      "serves": "fix_it"
+    },
+    {
+      "name": "Returns and exchanges bot",
+      "budget_pct": 20,
+      "serves": "fix_it"
+    },
+    {
+      "name": "AI product photography",
+      "budget_pct": 15,
+      "serves": null
+    },
+    {
+      "name": "Product feed for AI shopping assistants",
+      "budget_pct": 10,
+      "serves": "my_agent"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Zoom Mobile",
+  "industry": "Telecom",
+  "mix": {
+    "busy": 40,
+    "ai_native": 40,
+    "cautious": 20
+  },
+  "answers": {
+    "tell_me": "ynp",
+    "human": "nnn",
+    "remember": "npn",
+    "fix_it": "ppn",
+    "be_right": "pnn",
+    "explain": "nnp",
+    "my_data": "pnp",
+    "not_creepy": "npn",
+    "my_agent": "nnn",
+    "instant": "yny"
+  },
+  "initiatives": [
+    {
+      "name": "Chatbot with a 70% deflection target",
+      "budget_pct": 35,
+      "serves": "instant"
+    },
+    {
+      "name": "AI avatar brand ambassador",
+      "budget_pct": 25,
+      "serves": null
+    },
+    {
+      "name": "Personalised upsell engine",
+      "budget_pct": 25,
+      "serves": null
+    },
+    {
+      "name": "Outage alerts with AI-predicted fix times",
+      "budget_pct": 15,
+      "serves": "fix_it"
+    }
+  ]
+}
