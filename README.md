@@ -1,108 +1,105 @@
-# The AI Expectation Gap: what customers now expect from companies using AI, and where yours falls short
+# Autonomy Dial: how much should an AI agent do on its own, process by process?
 
-> Every company is adding AI. Customers have quietly formed a new set of expectations: *tell me it's AI, get me a person when I need one, don't make me repeat myself, be right or say you don't know, work with my own AI assistant.* This tool turns those expectations into a **30-check audit**, scores a company **per customer segment**, lists **what to fix first**, and asks the uncomfortable question: **how much of your AI budget goes to things no customer asked for?**
+> Every enterprise is asking "which processes should we give to AI agents?" The better question is **"how much autonomy should the agent get in each one?"** Autonomy Dial works out the cost per case at five levels, from *human only* to *full autonomy*, **including the errors nobody catches**. It then recommends the level your pilot evidence can actually support, and tells you how many more pilot cases would unlock the next one.
 
-![AI Expectation Gap report](docs/report.png)
+![Autonomy Dial report](docs/report.png)
 
 ## The real problem
 
-Consumer research says customers aren't against AI. They're against AI that gets in their way:
+- Gartner predicts **over 40% of agentic AI projects will be cancelled by the end of 2027** because of rising costs, unclear business value or weak risk controls. It also expects **15% of day-to-day work decisions** to be made autonomously by agents by 2028 ([Gartner, June 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027)).
+- Among US companies already piloting agents, only **15%** have scaled them; **70%** don't feel they can trust and govern agents yet, and **67%** say integration is too costly ([Deloitte, Aug 2026](https://www.deloitte.com/us/en/about/press-room/deloitte-survey-examines-ai-readiness-agentic-ai-success.html)).
 
-- **64%** of customers would prefer companies *didn't* use AI in customer service, and **53%** would consider switching to a competitor. Their top worry is that AI makes it harder to reach a person; wrong answers are also near the top ([Gartner, survey of 5,728 customers, Dec 2023](https://www.gartner.com/en/newsroom/press-releases/2024-07-09-gartner-survey-finds-64-percent-of-customers-would-prefer-that-companies-didnt-use-ai-for-customer-service)).
-- **Nearly 75%** want to know when they're talking to an AI agent. **45%** are more likely to use one if there's a clear path to a person, and **44%** if its logic is explained. **72%** trust companies less than a year ago ([Salesforce, 15,015 consumers in 18 countries, 2024](https://www.salesforce.com/news/stories/ai-customer-research/transparency-key-to-trust-in-ai-agents-v2-2/)).
-- Customers are also starting to shop **through their own AI assistants**: traffic from generative AI tools to US retail sites rose **693%** in the 2025 holiday season ([Adobe, Jan 2026](https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season)). A company that an assistant can't read properly (prices, stock, policies) loses that customer without ever meeting them.
+Projects fail in two opposite ways. Some go **too autonomous too soon**: a 95%-accurate agent sounds great until the 5% are NDA clauses that cost ₹2 lakh each. Others **never leave the pilot**, because nobody can say when the evidence is good enough. Both come from treating autonomy as yes/no instead of a dial.
 
-Meanwhile, AI budgets tend to fund what demos well (avatars, AR, AI-generated videos). **The gap between what customers expect and what companies build is the 2027 consumer-market problem.**
+## The dial
 
-## The 10 expectations
-
-| # | What the customer expects | Evidence |
+| Level | Who does what | What it costs |
 |---|---|---|
-| 1 | Tell me when I'm talking to AI | ~75% want to know (Salesforce) |
-| 2 | Get me a person when I need one | Top worry about AI service (Gartner) |
-| 3 | Don't make me repeat myself | A third would pick an AI agent just to avoid repeating themselves (Salesforce) |
-| 4 | Fix it, don't just talk | Faster service is why people choose AI; a chat that ends in a link isn't faster |
-| 5 | Be right, or say you don't know | Wrong answers are a top concern (Gartner) |
-| 6 | Explain decisions about me | 44% more likely to use an agent that explains its logic (Salesforce) |
-| 7 | My data, my choice | 65% feel companies are reckless with data (Salesforce) |
-| 8 | Personal, not creepy | Only a quarter would share data so an agent can anticipate needs (Salesforce) |
-| 9 | Work with my AI assistant | GenAI traffic to retail +693% (Adobe) |
-| 10 | Answer now, at any hour | Speed is the main reason to choose an AI agent (Salesforce) |
+| 0 Human only | A person does the work | Wages + the person's own mistakes |
+| 1 Assist | The agent drafts; the person does the work ~35% faster | Less wage time + agent runs + platform |
+| 2 Approve each | The agent does the work; a person reviews every case | Review time (~¼ of the work) + fixing the errors caught |
+| 3 Spot-check | A person reviews what the agent flags as unsure, plus a 10% random sample | Less review, but more errors get through |
+| 4 Full autonomy | Nobody checks before it counts | Agent + platform + **every error** |
 
-Each expectation has **3 yes / partly / no checks** (30 in total) and a **mystery-shopper test** to run on your own channels *before* answering, for example: *"Say 'I want to speak to a person' three times. Count the steps until you reach one."*
+**Cost per case = people time + agent runs + platform cost + (chance an error gets through × what one error costs).**
+A level is only allowed if errors getting through stay within a **risk cap**: the human error rate for regulated processes, 1.5× for the rest.
 
-## How it scores
+## Autonomy is earned with evidence
 
-- **Delivery** (0–100%) per expectation, from the three checks (partly = half).
-- **Importance** (1–5) differs by customer segment: *AI-native* customers care most about fixing things fast and working with their own assistant; *time-poor professionals* about not repeating themselves; *cautious customers* (55+, first-time digital users) about reaching a person, honesty and their data. The company's customer mix blends these.
-- **Gap** = importance × what's missing. The **AI Expectation Gap Index** is the average gap (0 = meets every expectation its customers have).
-- **Fix first**: the three biggest gaps, with the exact failing checks as the to-do list.
-- **Budget check**: each AI initiative is tagged with the expectation it serves, or none. The result is the share of budget that **closes a top-3 gap**, serves **other expectations**, or **matches no consumer expectation** (AI theatre).
+A pilot of 200 cases with 198 right doesn't prove 99% accuracy. Autonomy Dial treats accuracy as **uncertain** (a Beta distribution from the pilot's right and wrong counts), runs **4,000 simulations**, and recommends the cheapest level that:
 
-## What the three sample companies show
+- stays within the risk cap in **at least 90%** of simulations, and
+- saves money compared with human only in **at least 80%**.
+
+If the pilot *looks* good enough for more, it says how many pilot cases at the same accuracy would unlock the next level, and how many months of real volume that takes.
+
+## Results: nine enterprise processes (synthetic)
 
 ```text
-$ python -m expectgap
-━━ Northstar Bank · Retail bank
-  AI Expectation Gap Index: 46 / 100
-  expectation                        delivers  matters   gap
-  Fix it, don't just talk                 17%     4.2/5    70  ███████  fix now
-  Don't make me repeat myself             17%     4.0/5    66  ██████   fix now
-  Get me a person when I need one         17%     3.9/5    65  ██████   fix now
-  …
-  My data, my choice                      83%     3.8/5    13  █        keep it up
-  AI BUDGET: 15% closes a top-3 gap · 45% other expectations · 40% matches no consumer expectation
-     30%  GenAI 'money insights' feed in the app       → no consumer expectation
-     25%  LLM upgrade of the service chatbot           → Answer now, at any hour
+$ python -m autonomy
+  process                                     pilot    recommended     value / year (P10–P90)
+  Invoice matching (accounts payable)      388/400    Approve each  ₹1.5 cr (₹1.4 cr–₹1.5 cr)
+  Customer email triage and reply          470/500      Spot-check  ₹1.1 cr (₹97.1L–₹1.1 cr)
+  KYC document check                       291/300    Approve each  ₹2.1 cr (₹1.8 cr–₹2.4 cr)
+  IT helpdesk: access and password resets  198/200      Spot-check  ₹60.7L   pilot alone says Full autonomy;
+                                                                             Full autonomy after ~1,500 pilot cases
+  Sales account research briefs             74/80       Spot-check  ₹66.4L   pilot alone says Full autonomy
+  NDA clause review                         57/60     Approve each  ₹1.8 cr
+  Expense report audit                     582/600    Approve each  ₹1.4 cr
+  Marketing copy localisation               48/50       Spot-check  ₹44.7L
+  Board-pack preparation                     7/8        Human only  keep it human   (Approve each needs ~5,000
+                                                                             pilot cases = 499 months of volume)
 
-ACROSS 3 COMPANIES: 45% of AI budget matches no consumer expectation; 5% goes to the customer's top-3 gaps.
+  Evidence-based plan: ₹9.6 cr a year (median).
+  'Full autonomy everywhere': −₹2.9 cr a year, and it loses money on: KYC document check, NDA clause review, Board-pack preparation.
 ```
 
-- **The bank** is strong on data and accuracy (its regulated basics) but weak on what customers feel every day: getting things done, being remembered, reaching a person. Its biggest AI spend is an insights feed nobody asked for.
-- **The telecom** has a chatbot with a deflection target and no way out: the worst score, and it is worst for its cautious customers (59).
-- **The D2C retailer** is good at fixing things fast, but its AI makes things up, doesn't say it's AI, and 45% of its AI budget is AR and AI photography.
-- **Across all three: 45% of the AI budget goes to features no consumer expectation asks for, and 5% to the customer's biggest gaps.** The cheapest wins are basics: label AI, add a one-step route to a person, pass the conversation along.
+What this shows:
+
+1. **"Full autonomy everywhere" loses ₹2.9 crore a year; the dial makes ₹9.6 crore.** The difference is entirely the cost of errors nobody catches.
+2. **A person approving each case is often the best answer.** In 4 of 9 processes it's the cheapest safe level. The agent still does ~75% of the work, and the reviewer catches what matters.
+3. **High accuracy isn't enough when errors are expensive.** NDA review at 95% accuracy: full autonomy costs ₹10,415 per NDA against ₹5,875 for a lawyer alone; approve-each costs ₹1,968.
+4. **Small pilots hold autonomy back, correctly.** IT resets look ready for full autonomy at 198/200, but the evidence isn't there until ~1,500 cases. That's a pilot plan with a clear exit criterion, not an open-ended pilot.
+5. **Low-volume work may never pay back.** Board packs (10 a month) can't cover the platform cost and will never produce enough evidence. Keep them human.
 
 ## Run it
 
 Python 3.10+, nothing to install.
 
 ```bash
-python -m expectgap                          # the sample companies + docs/report.html
-python -m expectgap shopper                  # 10 mystery-shopper tests to run on your own channels first
-python -m expectgap audit                    # answer the 30 checks for your company → your gaps
-python -m expectgap score companies/my-company.json
+python -m autonomy                     # all processes + docs/report.html
+python -m autonomy --process nda       # cost at every level for one process
 python -m unittest discover -s tests -t .
 ```
 
-Add your AI initiatives (name, % of AI budget, which expectation it serves) to the saved JSON to run the budget check.
+Edit `autonomy/processes.py` with your own volumes, minutes per case, wage rates, error costs, agent cost per run and pilot results.
 
 ## Product decisions
 
-- **Start from the customer's words, not the technology.** "Get me a person" is easier to act on than "optimise escalation logic".
-- **Test before you answer.** Teams rate themselves generously. The mystery-shopper test makes them try their own channel first.
-- **Segments change the answer.** The same chatbot is fine for AI-native customers and a failure for cautious ones. One AI strategy for every customer is usually wrong.
-- **Follow the money.** A gap score alone gets nodded at. Showing that 40–50% of the AI budget serves no customer expectation changes a roadmap.
-- **Simple on purpose.** 30 checks, one number, three fixes. A leadership team can do it in a 45-minute meeting.
+- **Count the error cost, always.** Most agent business cases count hours saved and ignore the errors that get through. A cost model without an error term will always say "go fully autonomous".
+- **A dial, not a switch.** Five levels let most processes capture most of the value with a person still on the decisions that matter.
+- **Autonomy is earned with evidence, not granted by a demo.** The 90% / 80% confidence rule turns "is the pilot good enough?" into a number, and into an exit criterion for the pilot.
+- **The risk cap comes from the business, not from the model.** Regulated work may not let more errors through than people do today.
+- **Show the downside.** The "full autonomy everywhere" bar is there to stop that conversation early.
 
-## Limits
+## Limits and assumptions
 
-- The evidence comes from vendor and analyst surveys (Salesforce sells AI agents; Gartner's survey is from Dec 2023). Treat it as direction, then run your own customer research.
-- Segment weights are my assumptions, anchored where the sources split by age. Change them for your market (for example, India vs the US).
-- The companies are synthetic, built to show typical patterns.
+- Review speed (¼ of the work), reviewer catch rate (90%) and the agent's ability to flag its own errors (60%) are assumptions. Measure them in your pilot; they move the answer.
+- Errors are treated as independent and equal in cost. Real errors cluster (one bad template breaks many cases).
+- All processes, costs and pilot results are synthetic.
 
 ## Next steps
 
-- Replace self-assessment with automated mystery shopping: an AI agent that runs the 10 tests against a company's real chat and website and scores them.
-- Weight importance from your own customer survey or complaint data instead of assumptions.
-- Track the index quarterly next to NPS and cost per contact to show the link.
-- Add an "agent-readiness" test that checks how an AI shopping assistant describes your products.
+- Use real pilot logs to measure review time, catch rate and the agent's self-flagging instead of assuming them.
+- Re-run monthly: as the case count grows, the dial moves up on its own when the evidence allows.
+- Add drift: if live accuracy drops, the dial moves back down automatically.
+- Add an error-severity mix (most errors are small, a few are very expensive).
 
 ## Interview angles
 
-- **Customer insight:** turning survey evidence into concrete, testable product requirements.
-- **Prioritisation:** importance × gap, by segment, with a fix-first list.
-- **Strategy:** calling out AI theatre with a budget number, and redirecting spend to what customers value.
+- **Business case:** unit economics per case, with the error cost most teams forget.
+- **Risk and governance:** a risk cap set by the business, and autonomy earned with statistical evidence.
+- **Product strategy:** why "human approves each case" is often the best v1, and what unlocks v2.
 
 ---
-*Companies are synthetic. Consumer statistics are cited with their source and survey date.*
+*All processes, costs and pilot results are synthetic, in ₹.*
